@@ -4,7 +4,7 @@ import sharp from "sharp";
 const assets = [
   {
     input: "public/assets/images/mary.png",
-    output: "public/assets/images/mary.webp",
+    output: "public/assets/images/maryy.webp",
   },
   {
     input: "public/assets/images/portugal-announcement.png",
