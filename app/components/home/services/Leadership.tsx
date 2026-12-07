@@ -104,7 +104,7 @@ export default function Leadership() {
                   fill
                   sizes="(max-width: 760px) 100vw, 320px"
                   className="advisory-profile-card__img"
-                  quality={88}
+                  quality={90}
                 />
               </div>
 
