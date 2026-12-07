@@ -50,8 +50,8 @@ export default function TermsOfUsePage() {
             Digital Transformation consulting, and Managed Services to clients
             in the semiconductor, electronics, medical device, discrete
             manufacturing, solar, and clean energy industries. Athena is an
-            authorized implementation partner for Siemens Opcenter, Critical
-            Manufacturing, Eyelit Technologies, Oracle/Agile PLM, and other
+            authorized implementation partner for Siemens Opcenter,
+            Eyelit Technologies, Oracle/Agile PLM, and other
             leading platforms. We are ISO 9001 certified since 2017.
           </p>
         </section>

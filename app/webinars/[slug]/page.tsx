@@ -919,8 +919,8 @@ function MedicalVisibilityLayout() {
             <h2>Stop Manufacturing Blind Spots</h2>
             <p>
               Get instant access to the full webinar recording, slides, and key
-              insights from industry experts at Critical Manufacturing, Athena
-              Technology Solutions, and Twinzo.
+              insights from industry experts at Athena Technology Solutions and
+              Twinzo.
             </p>
             <a
               href="https://zoom.us/rec/share/IPqPCIvoKLPUDAj8UkwaYArrT8lLUTe1ZTs7cv63Cvp_xT-727JtF97t0o5OzEtT.OZG81X_pSQ8vnj8t"
@@ -1001,7 +1001,7 @@ function MedicalVisibilityLayout() {
             {[
               {
                 title: "The Automated Foundation",
-                body: "How Critical Manufacturing's MES creates the backbone for flawless traceability and automated compliance (FDA 21 CFR Part 820, MDR/IVDR).",
+                body: "How modern MES creates the backbone for flawless traceability and automated compliance (FDA 21 CFR Part 820, MDR/IVDR).",
               },
               {
                 title: "The Connective Tissue",
@@ -1034,10 +1034,6 @@ function MedicalVisibilityLayout() {
           </div>
           <div className="speakers-grid">
             {[
-              {
-                name: "Will Trodon",
-                role: "Sales Leader | Partners and Alliances, Critical Manufacturing",
-              },
               {
                 name: "Jason Adams",
                 role: "Global Vice President, Industry, Athena Technology Solutions",

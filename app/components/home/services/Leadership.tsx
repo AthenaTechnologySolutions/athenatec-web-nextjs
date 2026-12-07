@@ -1,11 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import {
   advisoryBoard,
   leadershipTeam,
-  strategicCollaborators,
 } from "@/app/data/leadership";
 import LeadershipCard from "./LeadershipCard";
 import "./leadership.scss";
@@ -33,6 +30,7 @@ export default function Leadership() {
           </div>
         </div>
 
+        {/*
         <div className="collaborators-header">
           <h2>Strategic Collaborators</h2>
           <p>
@@ -77,6 +75,7 @@ export default function Leadership() {
             </Link>
           ))}
         </div>
+        */}
 
         <div className="advisory-header">
           <h2>Advisory Board</h2>

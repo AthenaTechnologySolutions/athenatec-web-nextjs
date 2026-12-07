@@ -5,7 +5,7 @@ export type CaseStudyType = {
   seoDescription?: string;
   image: string;
   description: string;
-  formType: "siemens" | "cmf";
+  formType: "siemens";
 };
 
 export const caseStudyContent: CaseStudyType[] = [
@@ -76,66 +76,5 @@ export const caseStudyContent: CaseStudyType[] = [
     description:
       "Customer had a requirement to correct collected data and record audit trails for the same.",
     formType: "siemens",
-  },
-  {
-    slug: "equipment-integration-cm-mes",
-    fullTitle:
-      "Equipment Integration with CM MES for a Global Leader in Semiconductors",
-    seoTitle: "Equipment Integration CM MES | Athenatec",
-    seoDescription:
-      "Discover how Athena delivered global equipment and process integration for CM MES across semiconductor facilities using IoT and SECS/GEM.",
-    image: "/assets/images/form-img.webp",
-    description:
-      "This project aims to provide solution to implement equipment & processes integration globally through robust backend systems. This phase is part of the CM MES implementation that is spread in various manufacturing factories worldwide. The backend system ensures seamless equipment connectivity and optimized workflows by leveraging IoT integration, real-time data insights, and advanced automation. It supports various equipment protocols, including SECS/GEM, OPC-UA, Modbus, Serial (RS-232), and file formats such as XML, CSV, XLSX, and HTML.",
-    formType: "cmf",
-  },
-  {
-    slug: "sap-cm-mes-integration",
-    fullTitle:
-      "Integration Between SAP and CM MES Across Five Manufacturing Factories Worldwide",
-    seoTitle: "SAP and CM MES Integration | Athenatec",
-    seoDescription:
-      "See how Athena implemented real-time enterprise integration between SAP and Critical Manufacturing MES across five factories worldwide.",
-    image:
-      "/assets/images/sap-system-software-automation-concept-virtual-screen-data-center-scaled.webp",
-    description:
-      "Athena was involved with implementing enterprise integration with real time synchronization of the data between SAP and CM MES. Integration was achieved by IoT / equipment integration using OPC-UA, file driver protocols, and features achieved with parts movement and real time data insights, including customization on the material management, maintenance model, and material logistics model.",
-    formType: "cmf",
-  },
-  {
-    slug: "cm-mes-solar-panel-implementation",
-    fullTitle:
-      "CM MES Product Implementation & Customization for a State-of-the-Art Solar Panel Manufacturer in North America",
-    seoTitle: "Solar Panel CM MES Case Study | Athenatec",
-    seoDescription:
-      "Learn how Athena implemented and customized Critical Manufacturing MES for a leading North American solar panel manufacturer.",
-    image: "/assets/images/CaseStudy-03.webp",
-    description:
-      "Currently the client has implemented a home grown MES solution for their main factory. Athena's scope is to conduct the CM MES product implementation to the latest version, implement additional customization, industry best practices, reports, and post deployment support.",
-    formType: "cmf",
-  },
-  {
-    slug: "cm-mes-semiconductor-implementation",
-    fullTitle:
-      "CM MES Product Implementation & Customization for a Semiconductor Manufacturer",
-    seoTitle: "Semiconductor CM MES Case Study | Athenatec",
-    seoDescription:
-      "Explore how Athena delivered Critical Manufacturing MES implementation and real-time SAP integration for semiconductor manufacturing.",
-    image: "/assets/images/CaseStudy-01.webp",
-    description:
-      "Client offers a unique product and technology portfolio for sensing, illumination and visualization, from prime-quality light emitters and optical components to micro-modules, light sensors, ICs and related software. This project, involved with enterprise integration, has been implemented with real time synchronization of the data between SAP, SPACE, and CM.",
-    formType: "cmf",
-  },
-  {
-    slug: "cm-mes-sensor-fab-upgrade",
-    fullTitle:
-      "CM MES Product Upgrade & Customization for a State-of-the-Art Sensor Fab Manufacturing Facility in North America",
-    seoTitle: "Sensor Fab CM MES Upgrade | Athenatec",
-    seoDescription:
-      "Discover how Athena executed a Critical Manufacturing MES upgrade and enterprise customization for a state-of-the-art sensor fab.",
-    image: "/assets/images/image-1.webp",
-    description:
-      "Currently the client has implemented a CM MES solution for one of the large factory. The scope is for Athena to provide the CM MES product upgrade to the latest version, implement additional customization, include industry best practices, reports, and post deployment support.",
-    formType: "cmf",
   },
 ];

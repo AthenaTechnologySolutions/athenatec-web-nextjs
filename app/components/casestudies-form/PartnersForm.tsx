@@ -9,7 +9,7 @@ type Study = {
   fullTitle: string;
   image: string;
   description: string;
-  formType: "siemens" | "cmf";
+  formType: "siemens";
 };
 
 type Props = {
@@ -47,20 +47,6 @@ const FORM_CONFIG: Record<Study["formType"], FormConfig> = {
     ],
     privacyText: (
       <>By submitting this form, you agree to receive communications with related content from Siemens Opcenter and can unsubscribe at any time. For more information on our <Link href="/privacy-policy" className="font-medium underline hover:text-[#17ace4]">Privacy Policy</Link>, click here.</>
-    ),
-    submitText: "Download Case Study",
-  },
-  cmf: {
-    formId: "228423",
-    industries: [
-      "Semiconductor",
-      "Electronics",
-      "Medical Devices",
-      "Discrete Manufacturing",
-      "Solar",
-    ],
-    privacyText: (
-      <>By submitting this form, you agree to receive communications with related content from Critical Manufacturing and can unsubscribe at any time. For more information on our <Link href="/privacy-policy" className="font-medium underline hover:text-[#17ace4]">Privacy Policy</Link>, click here.</>
     ),
     submitText: "Download Case Study",
   },

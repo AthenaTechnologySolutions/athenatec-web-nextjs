@@ -511,47 +511,68 @@ export default function Services() {
 
       <section className="why-us-faq">
         <div className="container">
-          <h2 className="faq-title">FAQ</h2>
+          <div className="faq-layout">
+            <div className="faq-intro">
+              <h2 className="faq-title">FAQ</h2>
+              <p className="faq-subtitle">
+                Everything you need to know about Athena&apos;s MES, PLM, ERP, and
+                managed manufacturing services.
+              </p>
 
-          <div className="faq-grid">
-            {faqs.map((item, i) => {
-              const isOpen = openIndex === i;
+              <div className="faq-help-card">
+                <p className="faq-help-title">Still have questions?</p>
+                <p className="faq-help-text">
+                  Speak directly with our MES &amp; Industry 4.0 engineering team.
+                </p>
+                <Link href="/contact" className="faq-help-link">
+                  Contact our experts
+                  <ChevronRight size={16} />
+                </Link>
+              </div>
+            </div>
 
-              return (
-                <div key={i} className={`faq-item ${isOpen ? "open" : ""}`}>
-                  <button
-                    type="button"
-                    className="faq-question"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  >
-                    <div className="faq-left">
-                      <span className="faq-number">{i + 1}</span>
-                      <span className="faq-text">{item.q}</span>
-                    </div>
+            <div className="faq-grid">
+              {faqs.map((item, i) => {
+                const isOpen = openIndex === i;
 
-                    <span className="faq-arrow">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 22 22"
-                        fill="none"
-                      >
-                        <path
-                          d="M6 9l6 6 6-6"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  </button>
+                return (
+                  <div key={i} className={`faq-item ${isOpen ? "open" : ""}`}>
+                    <button
+                      type="button"
+                      className="faq-question"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                    >
+                      <div className="faq-left">
+                        <span className="faq-number">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="faq-text">{item.q}</span>
+                      </div>
 
-                  {isOpen && <p className="faq-answer">{item.a}</p>}
-                </div>
-              );
-            })}
+                      <span className="faq-arrow" aria-hidden>
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 22 22"
+                          fill="none"
+                        >
+                          <path
+                            d="M6 9l6 6 6-6"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+
+                    {isOpen && <p className="faq-answer">{item.a}</p>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

@@ -123,12 +123,12 @@ const nextConfig = {
       },
       {
         source: "/mes/critical-manufacturing",
-        destination: "/critical-manufacturing/",
+        destination: "/mes-implementation-services/",
         permanent: true,
       },
       {
         source: "/solutions/mes/critical-manufacturing",
-        destination: "/critical-manufacturing/",
+        destination: "/mes-implementation-services/",
         permanent: true,
       },
       {

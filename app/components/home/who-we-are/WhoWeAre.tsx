@@ -60,7 +60,7 @@ function VideoPlayer() {
           poster="/assets/images/video_banner.webp"
           className="wwa-video"
         >
-          <source src="/assets/videos/aps.mp4" type="video/mp4" />
+          <source src="/assets/videos/athena-what-we-do.mp4" type="video/mp4" />
         </video>
       ) : (
         <button
@@ -163,62 +163,80 @@ export default function WhoWeAre() {
       ═══════════════════════════════════════════════════ */}
       <section className="partners-section" id="partners">
         <div className="container">
-          <motion.h3
-            className="partners-title"
+          <motion.div
+            className="partners-header"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            Our Strategic Technology Partnerships
-          </motion.h3>
+            <h3 className="partners-title">Our Siemens Alliance Partner</h3>
+          </motion.div>
 
-          <div className="partners-grid">
-            {[
-              {
-                src: "/assets/images/images-3.webp",
-                alt: "Siemens",
-                title: "Siemens Alliance Partner",
-                desc: "As a trusted Siemens Alliance Partner, Athena boasts an excellent team specializing in the implementation and upgrade of Opcenter solutions, driving innovation and operational efficiency across Semiconductor, Electronics, Medical Devices, and Clean Energy.",
-                href: "/siemens-opcenter-mes",
-              },
-              {
-                src: "/assets/images/critical_manufacturing_logo-e1727901256634-1.webp",
-                alt: "Critical Manufacturing",
-                title: "Critical Manufacturing Premier Partner",
-                desc: "As a Critical Manufacturing Premier Partner, our certified team of experts specializes in implementing Critical Manufacturing MES, delivering customized solutions that ensure seamless integration and optimal performance.",
-                href: "/critical-manufacturing",
-              },
-              // {
-              //   src: "/assets/Clients/twinzo-img.webp",
-              //   alt: "Twinzo",
-              //   title: "Twinzo Authorized Reseller",
-              //   desc: "Authorized Twinzo reseller and implementation partner providing industrial digital twin and smart factory solutions. We help manufacturers adopt real-time visualization, performance monitoring, and data-driven operations.",
-              //   href: "/blog/authorised-reseller-partnership-with-twinzo",
-              // },
-            ].map((p, i) => (
-              <motion.div
-                key={p.title}
-                className="partner-card card-hover-stabilized"
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.65, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              >
+          <motion.div
+            className="partner-showcase"
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="partner-showcase__visual">
+              <Image
+                src="/assets/images/partners.png"
+                alt="Siemens Digital Industries Software Alliance Partner"
+                width={640}
+                height={360}
+                className="partner-showcase__image"
+                quality={95}
+              />
+            </div>
+
+            <div className="partner-showcase__body">
+              <div className="partner-showcase__brand">
                 <Image
-                  src={p.src}
-                  alt={p.alt}
-                  width={180}
-                  height={72}
-                  className="partner-logo h-auto w-auto object-contain"
-                  quality={80}
+                  src="/assets/images/images-3.webp"
+                  alt="Siemens"
+                  width={52}
+                  height={52}
+                  className="h-12 w-12 rounded-full object-contain shadow-sm"
+                  quality={85}
                 />
-                <h4>{p.title}</h4>
-                <p>{p.desc}</p>
-                <Link href={p.href} className="partner-btn">Know More</Link>
-              </motion.div>
-            ))}
-          </div>
+                <div>
+                  <span className="partner-showcase__tag">Certified Partner</span>
+                  <h4>Siemens Alliance Partner</h4>
+                </div>
+              </div>
+
+              <p className="partner-showcase__desc">
+                As a trusted Siemens Alliance Partner, Athena boasts an excellent team
+                specializing in the implementation and upgrade of Opcenter solutions, driving
+                innovation and operational efficiency across Semiconductor, Electronics, Medical
+                Devices, and Clean Energy.
+              </p>
+
+              <div className="partner-showcase__industries">
+                <span>Semiconductor</span>
+                <span>Electronics</span>
+                <span>Medical Devices</span>
+                <span>Clean Energy</span>
+              </div>
+
+              <div className="partner-showcase__actions">
+                <Link href="/siemens-opcenter-mes" className="partner-btn">
+                  <span>Know More</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                    <path
+                      d="M3 8h10M9 4l4 4-4 4"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

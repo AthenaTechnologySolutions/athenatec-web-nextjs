@@ -24,7 +24,6 @@ export const metadata: Metadata = buildMetadata({
   keywords: [
     "MES implementation services",
     "Siemens Opcenter partner",
-    "Critical Manufacturing MES implementation",
     "Oracle Cloud ERP implementation",
     "Oracle Agile PLM implementation",
     "Industry 4.0 consulting",
@@ -36,20 +35,19 @@ export default function Home() {
     buildWebPageSchema({
       name: "MES Implementation Services & Siemens Opcenter Partner",
       description:
-        "MES implementation, Siemens Opcenter, Critical Manufacturing, Oracle ERP, PLM, and Industry 4.0 consulting for manufacturers.",
+        "MES implementation, Siemens Opcenter, Oracle ERP, PLM, and Industry 4.0 consulting for manufacturers.",
       path: "/",
       primaryImage: "/assets/images/webiner-banner.webp",
     }),
     buildServiceSchema({
       name: "MES Implementation Services",
       description:
-        "Enterprise MES implementation, integration, upgrades, and support for Siemens Opcenter, Critical Manufacturing, ERP, PLM, and smart factory programs.",
+        "Enterprise MES implementation, integration, upgrades, and support for Siemens Opcenter, ERP, PLM, and smart factory programs.",
       path: "/",
       serviceType: "Manufacturing Execution System Implementation",
       keywords: [
         "MES implementation services",
         "Siemens Opcenter partner",
-        "Critical Manufacturing MES implementation",
         "Industry 4.0 consulting",
       ],
     }),

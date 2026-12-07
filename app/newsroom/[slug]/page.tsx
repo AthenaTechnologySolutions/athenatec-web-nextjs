@@ -192,7 +192,7 @@ function buildNewsroomFaqs(title: string) {
     {
       question: "Which manufacturing solutions does Athenatec provide?",
       answer:
-        "Athenatec specializes in Siemens Opcenter MES, Critical Manufacturing MES, Oracle Cloud ERP, PLM systems, AI-driven shopfloor orchestration, and smart factory integrations.",
+        "Athenatec specializes in Siemens Opcenter MES, Oracle Cloud ERP, PLM systems, AI-driven shopfloor orchestration, and smart factory integrations.",
     },
   ];
 }

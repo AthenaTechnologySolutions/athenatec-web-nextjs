@@ -3,7 +3,7 @@ import { heroData } from "./hero-option-1/data";
 
 export default function HeroOptionOne() {
   return (
-    <main className="bg-[#15356e]">
+    <main className="bg-black">
       <Hero slides={heroData.slides} bottomStats={heroData.bottomStats} />
     </main>
   );

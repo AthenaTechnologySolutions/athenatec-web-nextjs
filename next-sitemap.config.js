@@ -22,7 +22,6 @@ module.exports = {
       ["/", 1.0],
       ["/mes-implementation-services", 0.95],
       ["/siemens-opcenter-mes", 0.9],
-      ["/critical-manufacturing", 0.9],
       ["/solutions/oracle-cloud", 0.85],
       ["/solutions/plm", 0.85],
       ["/accelerators", 0.8],

@@ -2,7 +2,7 @@ import Image from "next/image";
 import "./siemens.scss";
 import ScrollReveal from "@/app/components/ScrollReveal";
 import CTASection from "@/app/components/CTASection";
-import HeroSection from "@/app/components/HeroSection";
+import SiemensHero from "./SiemensHero";
 import CaseStudiesSection from "@/app/components/CaseStudiesSection";
 import GallerySection from "@/app/components/events/GallerySection";
 import PracticeSection from "@/app/components/PracticeSection";
@@ -349,13 +349,7 @@ export default function SiemensOpcenter() {
     <main>
       <StructuredData data={seoSchema} id="siemens-opcenter-seo-schema" />
 
-      <HeroSection
-        title="Siemens Opcenter MES Implementation Services"
-        description="Implementation, upgrades, integrations, testing, training, and hypercare for Siemens Opcenter MES in complex manufacturing environments."
-        image="/assets/images/siemencealliance02.webp"
-        buttonText="Discuss a Siemens Opcenter MES project"
-        buttonLink="/contact"
-      />
+      <SiemensHero />
  <section className="partner-section">
         <div className="container">
           <h2 className="section-title">Siemens Opcenter MES alliance partner</h2>
@@ -390,7 +384,7 @@ export default function SiemensOpcenter() {
           </p>
         </div>
       </section>
-      <section className="soc-services">
+      <section className="soc-services" id="opcenter-suites">
         <div className="soc-services__container">
           <div className="soc-services__grid">
             {services.map((service, index) => (

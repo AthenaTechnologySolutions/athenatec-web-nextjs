@@ -39,7 +39,6 @@ const rootMetadata = buildMetadata({
   keywords: [
     "MES implementation services",
     "Siemens Opcenter partner",
-    "Critical Manufacturing MES implementation",
     "Oracle Cloud ERP implementation",
     "Oracle Agile PLM implementation",
     "Manufacturing execution systems",

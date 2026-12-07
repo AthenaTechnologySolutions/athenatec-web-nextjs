@@ -76,7 +76,7 @@ export default async function BlogPage() {
       <StructuredData data={blogSchema} id="blog-collection-schema" />
       <HeroSection
         title="MES Implementation Blog and Industry 4.0 Insights"
-        description="Expert guidance on MES implementation, Siemens Opcenter, Critical Manufacturing, Oracle, PLM, AI, and smart manufacturing."
+        description="Expert guidance on MES implementation, Siemens Opcenter, Oracle, PLM, AI, and smart manufacturing."
         image={BLOG_HERO_IMAGE}
         align="center"
         buttonText="Discuss your MES roadmap"

@@ -124,7 +124,6 @@ export default function ContactPage() {
             <ContactForm
               inquiryOptions={[
                 "Siemens Opcenter MES",
-                "Critical Manufacturing",
                 "PLM Solution",
                 "Enterprise ERP",
                 "Cyber Security",
@@ -176,18 +175,6 @@ export default function ContactPage() {
                 East West College Road, Anjana Nagar, Magadi Road, Bangalore 560091
               </p>
               <a href="https://maps.app.goo.gl/8HdSooHUkBKTqr9JA" target="_blank"
-                className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition">
-                → View Map
-              </a>
-            </div>
-
-            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col">
-              <h3 className="font-semibold text-lg text-gray-900 mb-4">CMF Excellence Center:</h3>
-              <p className="text-gray-600 leading-relaxed text-sm">
-                SR Towers, 186, 2nd Cross St, Lakshmi Nagar, Shanthi Nagar,
-                Chromepet, Chennai, Tamil Nadu 600044
-              </p>
-              <a href="https://maps.app.goo.gl/Fa5vkvr4sdbpYUnH9" target="_blank"
                 className="mt-auto pt-6 inline-flex items-center gap-2 text-[#1c4584] font-medium hover:text-[#17ace4] transition">
                 → View Map
               </a>

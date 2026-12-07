@@ -20,7 +20,7 @@ const PAGE_PATH = "/mes-implementation-services";
 export const metadata: Metadata = buildMetadata({
   title: "MES Implementation Services & Consulting",
   description:
-    "MES implementation and consulting for manufacturing execution system planning, Opcenter, Critical Manufacturing, ERP, PLM, and factory integration.",
+    "MES implementation and consulting for manufacturing execution system planning, Opcenter, ERP, PLM, and factory integration.",
   path: PAGE_PATH,
   image: "/assets/images/Mes-solution.webp",
   keywords: [
@@ -30,7 +30,6 @@ export const metadata: Metadata = buildMetadata({
     "MES implementation services",
     "MES integration services",
     "Siemens Opcenter implementation",
-    "Critical Manufacturing MES implementation",
   ],
 });
 
@@ -39,7 +38,7 @@ const pageData: ServiceSeoTemplateData = {
     eyebrow: "Manufacturing execution system implementation",
     title: "MES Implementation Services for Manufacturers",
     description:
-      "Athenatec helps manufacturers plan, implement, integrate, validate, and support MES programs across Siemens Opcenter, Critical Manufacturing, Oracle Cloud ERP, Oracle Agile PLM, equipment systems, quality workflows, and Industry 4.0 architectures.",
+      "Athenatec helps manufacturers plan, implement, integrate, validate, and support MES programs across Siemens Opcenter, Oracle Cloud ERP, Oracle Agile PLM, equipment systems, quality workflows, and Industry 4.0 architectures.",
     image: "/assets/images/Mes-solution.webp",
     primaryCta: {
       label: "Talk to an MES implementation consultant",
@@ -56,7 +55,7 @@ const pageData: ServiceSeoTemplateData = {
     body: [
       "Manufacturing execution system implementation is not simply a software deployment. It is the work of turning production strategy, quality expectations, product definitions, equipment behavior, operator workflows, and enterprise data into a controlled digital operating model. A strong MES implementation connects what the business plans in ERP and PLM with what actually happens on the production floor. It gives operators, supervisors, engineers, quality teams, planners, and executives a shared system of record for production execution.",
       "For manufacturers in semiconductor, electronics, medical device, discrete manufacturing, solar, clean energy, and industrial equipment, MES has become the foundation for traceability, compliance, throughput improvement, yield learning, and operational scale. The system must model production routes, collect manufacturing data, manage WIP, enforce quality checks, integrate with tools and test equipment, synchronize with ERP and PLM, and expose reliable analytics. When these elements are designed in isolation, the implementation becomes fragile. When they are designed as one manufacturing architecture, MES becomes a true Industry 4.0 platform.",
-      "Athenatec provides MES consulting services for companies that need a practical partner through every stage of the program. We help teams define the right scope, choose and configure the right MES platform, build integrations, migrate and validate data, automate testing, train users, support go-live, and stabilize the system after launch. Our implementation experience spans Siemens Opcenter, Critical Manufacturing, Oracle Cloud ERP, Oracle Agile PLM, shop-floor equipment, quality systems, analytics, and custom applications.",
+      "Athenatec provides MES consulting services for companies that need a practical partner through every stage of the program. We help teams define the right scope, choose and configure the right MES platform, build integrations, migrate and validate data, automate testing, train users, support go-live, and stabilize the system after launch. Our implementation experience spans Siemens Opcenter, Oracle Cloud ERP, Oracle Agile PLM, shop-floor equipment, quality systems, analytics, and custom applications.",
       "The best MES programs begin with manufacturing clarity. Before workflows are configured, the team needs to understand how products move, how exceptions are handled, how quality decisions are made, how operators interact with equipment, how engineering changes reach production, how data is reviewed, and how management will measure success. Athenatec brings business analysts, solution architects, integration engineers, application developers, reporting specialists, and project leaders together so each decision supports the full production lifecycle.",
       "Many manufacturers come to MES after years of paper travelers, spreadsheets, point solutions, or custom systems that worked well at one stage of growth but became difficult to scale. Others already have MES but need a version upgrade, a global template, a new plant rollout, a regulated workflow, stronger equipment integration, or a more reliable way to connect MES with ERP and PLM. In each case, the implementation must balance speed, control, and long-term maintainability. Athenatec's role is to help manufacturers make that balance explicit and executable.",
     ],
@@ -71,11 +70,6 @@ const pageData: ServiceSeoTemplateData = {
       title: "Siemens Opcenter MES implementation",
       description:
         "Athenatec implements and upgrades Siemens Opcenter MES for semiconductor, electronics, medical device, and discrete manufacturing. Our services include configuration, customization, MIO integrations, APS alignment, validation support, and hypercare.",
-    },
-    {
-      title: "Critical Manufacturing MES implementation",
-      description:
-        "We implement, customize, upgrade, and integrate Critical Manufacturing MES with a dedicated Center of Excellence that supports solution architecture, development, reporting, project management, and production support.",
     },
     {
       title: "Manufacturing execution system integration",
@@ -230,7 +224,7 @@ const pageData: ServiceSeoTemplateData = {
     {
       title: "Technology partner credibility",
       description:
-        "Athenatec is a Siemens Alliance Partner and Critical Manufacturing Premier Partner with dedicated implementation practices and Centers of Excellence for complex manufacturing platforms.",
+        "Athenatec is a Siemens Alliance Partner with dedicated implementation practices and Centers of Excellence for complex manufacturing platforms.",
     },
     {
       title: "Enterprise system depth",
@@ -245,7 +239,7 @@ const pageData: ServiceSeoTemplateData = {
     {
       title: "Customer proof and case studies",
       description:
-        "Athenatec's public case studies and customer proof points show practical MES modernization, paperless manufacturing, Opcenter upgrades, Critical Manufacturing integrations, and global rollout experience.",
+        "Athenatec's public case studies and customer proof points show practical MES modernization, paperless manufacturing, Opcenter upgrades, and global rollout experience.",
     },
     {
       title: "Post-go-live accountability",
@@ -265,12 +259,6 @@ const pageData: ServiceSeoTemplateData = {
       description:
         "Review how Nevro moved from paper-based workflows to a validated digital MES environment with line clearance, training, integration, and real-time visibility.",
       href: "/case-studies/nevro-paperless-mes",
-    },
-    {
-      title: "Critical Manufacturing MES integration",
-      description:
-        "Explore Critical Manufacturing MES case studies covering equipment integration, SAP integration, product customization, upgrades, and global manufacturing programs.",
-      href: "/critical-manufacturing",
     },
   ],
   cta: {
@@ -303,7 +291,6 @@ export default function MesImplementationServicesPage() {
         "MES consulting services",
         "MES integration services",
         "Siemens Opcenter implementation",
-        "Critical Manufacturing MES implementation",
       ],
       areaServed: ["United States", "North America", "APAC", "EMEA"],
       offers: priorityServiceOffers,

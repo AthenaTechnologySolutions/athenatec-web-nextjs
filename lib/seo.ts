@@ -269,7 +269,6 @@ export function buildOrganizationSchema() {
     knowsAbout: [
       "MES implementation",
       "Siemens Opcenter",
-      "Critical Manufacturing MES",
       "Oracle Cloud ERP",
       "Oracle Agile PLM",
       "Industry 4.0",
@@ -282,7 +281,6 @@ export function buildOrganizationSchema() {
     award: [
       "ISO 9001 certified organization",
       "Siemens Alliance Partner",
-      "Critical Manufacturing Premier Partner",
     ],
     logo: {
       "@type": "ImageObject",

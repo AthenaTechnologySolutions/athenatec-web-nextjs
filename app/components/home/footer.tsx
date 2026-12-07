@@ -8,7 +8,6 @@ import { internalHref } from "@/lib/seo";
 const mesSolutions = [
   { name: "MES Implementation Services", href: "/mes-implementation-services" },
   { name: "Siemens Opcenter MES Implementation", href: "/siemens-opcenter-mes" },
-  { name: "Critical Manufacturing MES Implementation", href: "/critical-manufacturing" },
   // { name: "Eyelit", href: "/eyelit" },
   // { name: "Twinzo", href: "/twinzo" },
 ];
@@ -22,7 +21,6 @@ const otherSolutions = [
 
 const partners = [
   { name: "Siemens", href: "/siemens-opcenter-mes" },
-  { name: "Critical Manufacturing", href: "/critical-manufacturing" },
   // Eyelit route is disabled for now; keep this entry commented for future reuse.
   // { name: "Eyelit Technologies", href: "/eyelit" },
   // { name: "Twinzo", href: "/blog/authorised-reseller-partnership-with-twinzo" },

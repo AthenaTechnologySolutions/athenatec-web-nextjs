@@ -6,6 +6,7 @@ type HeroSectionProps = {
   title: string;
   description?: string;
   image?: string;
+  video?: string;
   buttonText?: string;
   buttonLink?: string;
   secondaryButtonText?: string;
@@ -17,6 +18,7 @@ export default function HeroSection({
   title,
   description,
   image,
+  video,
   buttonText,
   buttonLink,
   secondaryButtonText,
@@ -26,7 +28,7 @@ export default function HeroSection({
   const isLeft = align === "left";
 
   return (
-    <section className="relative flex min-h-[56vh] w-full items-center overflow-hidden text-white sm:min-h-[70vh]">
+    <section className="relative flex min-h-[56vh] w-full items-center overflow-hidden bg-[#060d1b] text-white sm:min-h-[70vh]">
       {image ? (
         <Image
           src={image}
@@ -37,15 +39,35 @@ export default function HeroSection({
           className="object-cover"
         />
       ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(135deg,#163a6b_0%,#1c4584_45%,#17ACE4_100%)]"
-        />
+        !video && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[linear-gradient(135deg,#163a6b_0%,#1c4584_45%,#17ACE4_100%)]"
+          />
+        )
+      )}
+
+      {video && (
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={image}
+          className="absolute inset-0 h-full w-full object-cover brightness-110 contrast-[1.04] saturate-110"
+        >
+          <source src={video} type="video/mp4" />
+        </video>
       )}
 
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(2,7,33,0.78),rgba(2,7,33,0.42),rgba(2,7,33,0.16))]"
+        className={`absolute inset-0 z-10 ${
+          video
+            ? "bg-[linear-gradient(90deg,rgba(4,10,24,0.68)_0%,rgba(4,10,24,0.38)_48%,rgba(4,10,24,0.14)_100%)]"
+            : "bg-[linear-gradient(90deg,rgba(2,7,33,0.78),rgba(2,7,33,0.42),rgba(2,7,33,0.16))]"
+        }`}
       />
 
       <div

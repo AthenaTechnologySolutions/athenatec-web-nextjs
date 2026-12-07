@@ -21,29 +21,6 @@ export const siemensOpcenterFaqs = [
   },
 ];
 
-export const criticalManufacturingFaqs = [
-  {
-    question: "What does Critical Manufacturing MES implementation include?",
-    answer:
-      "Athenatec delivers Critical Manufacturing MES blueprinting, configuration, customization, integration, testing, user enablement, upgrades, and managed support.",
-  },
-  {
-    question: "Does Athenatec have Critical Manufacturing certified resources?",
-    answer:
-      "Athenatec maintains a Critical Manufacturing Center of Excellence with trained and certified resources across solution architecture, development, integration, reporting, and project delivery.",
-  },
-  {
-    question: "Which manufacturing sectors use Critical Manufacturing MES?",
-    answer:
-      "Critical Manufacturing MES is commonly used by semiconductor, electronics, medical device, industrial equipment, solar, and other complex discrete manufacturers.",
-  },
-  {
-    question: "Can Athenatec integrate Critical Manufacturing MES with SAP or Oracle?",
-    answer:
-      "Yes. Athenatec implements enterprise integrations between Critical Manufacturing MES and ERP, PLM, LIMS, equipment systems, data platforms, and analytics applications.",
-  },
-];
-
 export const oracleCloudFaqs = [
   {
     question: "What Oracle Cloud ERP implementation services does Athenatec provide?",
@@ -104,7 +81,7 @@ export const mesImplementationFaqs = [
   {
     question: "Which MES platforms does Athenatec implement?",
     answer:
-      "Athenatec implements Siemens Opcenter MES and Critical Manufacturing MES and also supports MES integrations with Oracle Cloud ERP, Oracle Agile PLM, SAP, equipment systems, quality systems, and analytics platforms.",
+      "Athenatec implements Siemens Opcenter MES and also supports MES integrations with Oracle Cloud ERP, Oracle Agile PLM, SAP, equipment systems, quality systems, and analytics platforms.",
   },
   {
     question: "How do MES consulting services reduce implementation risk?",

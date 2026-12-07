@@ -316,7 +316,7 @@ export default function EcoAccelerator() {
       {/* <InternalLinkCluster
         links={manufacturingSeoLinks}
         title="Use accelerators inside a broader MES implementation roadmap"
-        description="Connect ECO automation with MES implementation services, Siemens Opcenter, Critical Manufacturing, Oracle Agile PLM, Oracle Cloud ERP, and manufacturing case studies."
+        description="Connect ECO automation with MES implementation services, Siemens Opcenter, Oracle Agile PLM, Oracle Cloud ERP, and manufacturing case studies."
       /> */}
 
       <CTASection

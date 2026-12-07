@@ -172,7 +172,7 @@ export default function PlmSolution() {
       <InternalLinkCluster
         links={manufacturingSeoLinks}
         title="Connect Oracle Agile PLM with MES and ERP"
-        description="Explore MES implementation, Siemens Opcenter, Critical Manufacturing, Oracle Cloud ERP, accelerators, and case studies that support the product-to-production digital thread."
+        description="Explore MES implementation, Siemens Opcenter, Oracle Cloud ERP, accelerators, and case studies that support the product-to-production digital thread."
       />
       <CTASection
         title={

@@ -118,7 +118,7 @@ function buildBlogFaqs(title: string) {
     {
       question: "Can Athenatec help apply these ideas in a real manufacturing environment?",
       answer:
-        "Yes. Athenatec provides MES consulting services, Siemens Opcenter implementation, Critical Manufacturing MES implementation, Oracle Cloud ERP, Oracle Agile PLM, integration, testing, and support services.",
+        "Yes. Athenatec provides MES consulting services, Siemens Opcenter implementation, Oracle Cloud ERP, Oracle Agile PLM, integration, testing, and support services.",
     },
     {
       question: "Which teams should read this manufacturing technology article?",
@@ -322,7 +322,7 @@ export default async function PostPage({ params }: PageProps) {
               <h2>Athenatec Manufacturing Technology Experts</h2>
               <p>
                 MES, PLM, ERP, integration, and smart manufacturing specialists
-                supporting Siemens Opcenter, Critical Manufacturing, Oracle
+                supporting Siemens Opcenter, Oracle
                 Cloud ERP, and Oracle Agile PLM programs.
               </p>
             </div>

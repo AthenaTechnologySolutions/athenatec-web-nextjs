@@ -179,6 +179,7 @@ We will continue to work together with Athena to carry out continuous process im
         title="About Us"
         description="Delivering innovative solutions that drive measurable business growth."
         image="/assets/images/aboutus.webp"
+        video="/assets/videos/athena-what-we-do.mp4"
         align="center"
         buttonText="Contact Us"
         buttonLink="/contact"

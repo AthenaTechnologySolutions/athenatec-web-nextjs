@@ -152,8 +152,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li>
               <strong>Technology Partners:</strong> With authorized technology
-              partners such as Siemens (Opcenter), Critical Manufacturing,
-              Eyelit Technologies, and Oracle, where necessary to deliver
+              partners such as Siemens (Opcenter), Eyelit Technologies, and Oracle, where necessary to deliver
               contracted services. These partners are bound by confidentiality
               agreements.
             </li>
@@ -311,8 +310,8 @@ export default function PrivacyPolicyPage() {
           <h2 id="section-third-party">9. Third-Party Services</h2>
           <p>
             Our website and services may contain links to third-party websites,
-            including technology partners such as Siemens, Oracle, Critical
-            Manufacturing, and Eyelit Technologies. This Privacy Policy applies
+            including technology partners such as Siemens, Oracle, and Eyelit
+            Technologies. This Privacy Policy applies
             only to Athena Technology Solutions and our direct digital
             properties. We are not responsible for the privacy practices of
             third-party websites and encourage you to review their respective

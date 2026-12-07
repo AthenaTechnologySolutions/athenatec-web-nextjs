@@ -223,7 +223,7 @@ export default function OracleCloud() {
       <InternalLinkCluster
         links={manufacturingSeoLinks}
         title="Connect Oracle Cloud ERP with MES and PLM"
-        description="Explore the MES, Siemens Opcenter, Critical Manufacturing, PLM, accelerators, case studies, and blog resources that complete the digital manufacturing architecture."
+        description="Explore the MES, Siemens Opcenter, PLM, accelerators, case studies, and blog resources that complete the digital manufacturing architecture."
       />
 
       <CTASection

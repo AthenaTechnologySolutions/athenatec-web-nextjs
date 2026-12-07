@@ -44,16 +44,6 @@ const webinarData: Webinar[] = [
       "How top manufacturers are closing the gap between PLM, MES, and shop floor execution.",
   },
   {
-    title: "Gain End-to-End Visibility in Medical Device Manufacturing",
-    slug: "medical-device-visibility",
-    image: "/assets/images/Gain-End-to-End-Visibility-in-Medical-Device.webp",
-    type: "ondemand",
-    date: "",
-    time: "",
-    description:
-      "Explore how real-time data visibility transforms quality control and compliance across the entire production lifecycle.",
-  },
-  {
     title: "Accelerate MedTech Manufacturing with a Modern MES Accelerator",
     slug: "medtech-mes-accelerator",
     image: "/assets/images/Med-Mes.webp",

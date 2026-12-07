@@ -74,24 +74,6 @@ export const heroData: HeroProps = {
         },
       ],
     },
-    {
-      id: "slide-5",
-      title: "Critical Manufacturing Premier Implementation Partner",
-      subtitle:
-        "Athena specializes in the implementation, upgrade, and customization of CM MES, along with seamless integrations with PLM, ERP, LIMS, and Camline.",
-      media: {
-        type: "image",
-        src: "/assets/images/CMC.webp",
-        alt: "Critical Manufacturing Partner",
-      },
-      ctas: [
-        {
-          label: "Critical Manufacturing",
-          href: "/critical-manufacturing",
-          variant: "primary",
-        },
-      ],
-    },
     // Twinzo route is disabled; keep this slide commented for future reuse.
     // {
     //   id: "slide-6",

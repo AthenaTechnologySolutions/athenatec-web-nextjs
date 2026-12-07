@@ -64,26 +64,6 @@ export const leadershipProfiles: LeaderProfile[] = [
 
   
   {
-    id: "sachi-javli",
-    slug: "sachi-javli",
-    name: "Sachi Javli",
-    designation: "Managing Director & Global Delivery",
-    shortBio:
-      "Sachi Javli is a seasoned IT Services & cybersecurity leader and Managing Director at Athena Technology Solutions, with 30+ years of IT and security leadership experience across leading organizations including TCS, NIIT, Infosys, Accenture, PwC, and Standard Chartered. He previously served as SVP & Head of Application Security Services at Standard Chartered GBS India and Director, Cyber Security Advisory at PwC India and held key strategic roles such as Head of Security CoE at Infosys and creator of Accenture’s Application Security Liquid Studio. Currently manages Athena India Delivery and Operations.",
-    fullBio: [
-      "Sachi Javli is a seasoned IT Services & cybersecurity leader and Managing Director at Athena Technology Solutions, with 30+ years of IT and security leadership experience across leading organizations including TCS, NIIT, Infosys, Accenture, PwC, and Standard Chartered. He previously served as SVP & Head of Application Security Services at Standard Chartered GBS India and Director, Cyber Security Advisory at PwC India and held key strategic roles such as Head of Security CoE at Infosys and creator of Accenture’s Application Security Liquid Studio. Currently manages Athena India Delivery and Operations.",
-      "Widely recognized as a thought leader in application and cyber security, Sachi has delivered 50+ industry sessions, served as a keynote speaker, panellist, and invited speaker at prominent forums including NASSCOM-DSCI, NULLCON, ISACA, and major global security conferences. He is also a strong advocate for diversity in cybersecurity, having built one of the first all-women certified ethical hacking teams at Infosys.",
-      "Beyond technology, he is deeply committed to social impact, rural education, environmental conservation, and mentoring, bringing passion, leadership, and community focus to both professional and social initiatives. He holds a Master’s in Energy Engineering & Management from Anna University and a bachelor’s in mechanical engineering from University Visvesvaraya College of Engineering.",
-    ],
-    profileImage: "/assets/images/Sachii.webp",
-    linkedinUrl: "https://www.linkedin.com/in/sachi-javli-b6b01523/",
-    yearsExperience: 30,
-    
-    group: "leadership",
-    photoWidth: "310px",
-    photoAspect: "1 / 1",
-  },
-  {
     id: "chaitra-raviprakash",
     slug: "chaitra-raviprakash",
     name: "Chaitra Raviprakash",

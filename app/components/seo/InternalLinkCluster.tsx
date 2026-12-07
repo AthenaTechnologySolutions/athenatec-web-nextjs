@@ -28,12 +28,6 @@ export const manufacturingSeoLinks: InternalLinkItem[] = [
       "Deploy Opcenter for semiconductor, electronics, medical device, and discrete manufacturing.",
   },
   {
-    href: "/critical-manufacturing",
-    label: "Critical Manufacturing MES implementation",
-    description:
-      "Implement, customize, upgrade, and integrate Critical Manufacturing MES across global factories.",
-  },
-  {
     href: "/solutions/oracle-cloud",
     label: "Oracle Cloud ERP implementation services",
     description:

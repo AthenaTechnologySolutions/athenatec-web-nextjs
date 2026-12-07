@@ -214,7 +214,7 @@ export default function MESPage() {
       <InternalLinkCluster
         links={manufacturingSeoLinks}
         title="Compare MES implementation paths and supporting systems"
-        description="Explore the MES services hub, Siemens Opcenter, Critical Manufacturing, Oracle Cloud ERP, Oracle Agile PLM, accelerators, and case studies."
+        description="Explore the MES services hub, Siemens Opcenter, Oracle Cloud ERP, Oracle Agile PLM, accelerators, and case studies."
       />
       <CTASection
         title={

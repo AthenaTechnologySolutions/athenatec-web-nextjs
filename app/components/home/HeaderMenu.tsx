@@ -7,13 +7,13 @@ import { internalHref } from "@/lib/seo";
 
 type Props = {
   variant?: "desktop" | "mobile";
+  transparent?: boolean;
   onNavigate?: () => void;
 };
 
 
 const partnerLinks = [
   { label: "Siemens Opcenter", href: "/siemens-opcenter-mes" },
-  { label: "Critical Manufacturing", href: "/critical-manufacturing" },
   // Eyelit route is disabled for now; keep this entry commented for future reuse.
   // { label: "Eyelit", href: "/eyelit" },
   // {
@@ -25,7 +25,6 @@ const partnerLinks = [
 const mesSolutionLinks = [
   // { label: "MES Implementation Services", href: "/mes-implementation-services" },
   { label: "Siemens Opcenter MES Implementation", href: "/siemens-opcenter-mes" },
-  { label: "Critical Manufacturing MES Implementation", href: "/critical-manufacturing" },
   // { label: "Eyelit MES", href: "/eyelit" },
   // { label: "Twinzo Digital Twin", href: "/twinzo" },
 ];
@@ -49,7 +48,11 @@ const itemCls =
   "flex items-center gap-2 w-full px-3.5 py-2.5 rounded-lg text-[13.5px] font-medium text-gray-700 \
    hover:text-[#1c4584] hover:bg-[#1c4584]/6 transition-colors duration-150 group";
 
-export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
+export default function HeaderMenu({
+  variant = "desktop",
+  transparent = false,
+  onNavigate,
+}: Props) {
   const isMobile = variant === "mobile";
 
   const [open, setOpen] = useState<string | null>(null);
@@ -148,6 +151,7 @@ export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
       <DesktopDropdownWrapper
         label="Partners"
         compactLabel="Partners"
+        transparent={transparent}
         isOpen={open === "partners"}
         onEnter={() => openMenu("partners")}
         onLeave={scheduleClose}
@@ -165,6 +169,7 @@ export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
       <DesktopDropdownWrapper
         label="Solutions & Services"
         compactLabel="Solutions"
+        transparent={transparent}
         isOpen={open === "solutions"}
         onEnter={() => openMenu("solutions")}
         onLeave={scheduleClose}
@@ -224,7 +229,11 @@ export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
 
       <Link
         href={internalHref("/faborchestrator")}
-        className="relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-medium text-gray-700 transition-colors duration-150 hover:text-[#1c4584] hover:bg-[#1c4584]/5 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100"
+        className={`relative whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-medium transition-colors duration-150 after:absolute after:bottom-1 after:left-2 after:right-2 after:h-[2px] after:rounded-full after:bg-[#17ace4] after:scale-x-0 after:origin-left after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+          transparent
+            ? "text-white/90 hover:text-white hover:bg-white/10"
+            : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5"
+        }`}
       >
         FabOrchestrator AI
       </Link>
@@ -232,6 +241,7 @@ export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
       <DesktopDropdownWrapper
         label="Resources"
         compactLabel="Resources"
+        transparent={transparent}
         isOpen={open === "resources"}
         onEnter={() => openMenu("resources")}
         onLeave={scheduleClose}
@@ -262,6 +272,7 @@ export default function HeaderMenu({ variant = "desktop", onNavigate }: Props) {
 function DesktopDropdownWrapper({
   label,
   compactLabel,
+  transparent = false,
   isOpen,
   onEnter,
   onLeave,
@@ -269,6 +280,7 @@ function DesktopDropdownWrapper({
 }: {
   label: string;
   compactLabel?: string;
+  transparent?: boolean;
   isOpen: boolean;
   onEnter: () => void;
   onLeave: () => void;
@@ -280,9 +292,13 @@ function DesktopDropdownWrapper({
         className={[
           "flex items-center gap-1.5 whitespace-nowrap px-2 min-[1180px]:px-3 py-2 rounded-lg text-[13px] min-[1180px]:text-[14.5px] font-medium",
           "transition-colors duration-150",
-          isOpen
-            ? "text-[#1c4584] bg-[#1c4584]/6"
-            : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5",
+          transparent
+            ? isOpen
+              ? "text-white bg-white/15"
+              : "text-white/90 hover:text-white hover:bg-white/10"
+            : isOpen
+              ? "text-[#1c4584] bg-[#1c4584]/6"
+              : "text-gray-700 hover:text-[#1c4584] hover:bg-[#1c4584]/5",
         ].join(" ")}
       >
         {compactLabel && compactLabel !== label ? (
