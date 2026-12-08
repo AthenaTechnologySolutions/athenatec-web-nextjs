@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import "./whoWeAre.scss";
 
-// ── Animated counter ───────────────────────────────────────────────────────────
 function AnimatedCounter({
   end,
   suffix = "+",
@@ -43,7 +42,6 @@ function AnimatedCounter({
   );
 }
 
-// ── Video player ───────────────────────────────────────────────────────────────
 function VideoPlayer() {
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -88,13 +86,9 @@ function VideoPlayer() {
   );
 }
 
-// ── Main component ─────────────────────────────────────────────────────────────
 export default function WhoWeAre() {
   return (
     <>
-      {/* ═══════════════════════════════════════════════════
-          WHO WE ARE — Hero intro section
-      ═══════════════════════════════════════════════════ */}
       <section className="wwa-section" id="who-we-are">
         <div className="wwa-bg" aria-hidden>
           <div className="wwa-bg__grid" />
@@ -135,7 +129,7 @@ export default function WhoWeAre() {
             </Link>
           </motion.div>
 
-          {/* Image */}
+          {/* Video */}
           <motion.div
             className="wwa-image-wrap"
             initial={{ opacity: 0, x: 48, scale: 0.96 }}
@@ -144,23 +138,24 @@ export default function WhoWeAre() {
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           >
             <div className="wwa-image-frame">
-              <Image
-                src="/assets/images/Prototyping-to-Delivery.webp"
-                alt="Prototyping to Delivery"
-                width={600}
-                height={400}
-                className="wwa-image"
-                quality={85}
-              />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/assets/images/athenatec-seamless-poster.webp"
+                aria-label="Seamless Support from Prototyping to Delivery"
+                className="wwa-image aspect-[5/3]"
+              >
+                <source src="/assets/videos/athenatec-seamless.mp4" type="video/mp4" />
+              </video>
               <div className="wwa-image-glow" aria-hidden />
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* ═══════════════════════════════════════════════════
-          PARTNERS
-      ═══════════════════════════════════════════════════ */}
       <section className="partners-section" id="partners">
         <div className="container">
           <motion.div
