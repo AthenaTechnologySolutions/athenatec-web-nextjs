@@ -161,7 +161,6 @@ const statItems: MetricItem[] = [
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
   const [renderDeferredMedia, setRenderDeferredMedia] = useState(false);
 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -220,14 +219,14 @@ export default function HeroCarousel() {
     });
   }, [activeSlide, isPlaying, renderDeferredMedia]);
 
-  // Auto-advance slides unless hovered or paused by user
+  // Auto-advance slides every SLIDE_INTERVAL_MS unless paused by the user
   useEffect(() => {
-    if (isHovered || !isPlaying) return;
+    if (!isPlaying) return;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % total);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [isHovered, isPlaying, activeSlide, total]);
+  }, [isPlaying, activeSlide, total]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -264,8 +263,6 @@ export default function HeroCarousel() {
       id="hero-section"
       aria-label="Hero showcase"
       className="relative w-full overflow-hidden bg-[#060d1b] min-h-[100svh] lg:h-[100dvh] lg:min-h-[600px] lg:max-h-[960px]"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -449,10 +446,10 @@ export default function HeroCarousel() {
                     >
                       {isActive && (
                         <span
-                          key={`${activeSlide}-${isPlaying ? "run" : "pause"}-${isHovered ? "hover" : "free"}`}
+                          key={`${activeSlide}-${isPlaying ? "run" : "pause"}`}
                           aria-hidden
                           className={`hero-progress-bar absolute inset-y-0 left-0 rounded-full bg-[#17ace4] ${
-                            !isPlaying || isHovered ? "is-paused" : ""
+                            !isPlaying ? "is-paused" : ""
                           }`}
                           style={{ animationDuration: `${SLIDE_INTERVAL_MS}ms` }}
                         />
