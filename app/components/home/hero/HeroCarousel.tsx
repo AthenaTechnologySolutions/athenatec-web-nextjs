@@ -87,7 +87,7 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/siemencealliance01.webp",
+    image: "/assets/images/siemens-alliance-poster.webp",
     video: "/assets/videos/siemens-alliance.mp4",
     alt: "Siemens Alliance Partner Opcenter MES",
   },
@@ -101,8 +101,8 @@ const slides: HeroSlide[] = [
     link: "/accelerators",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/AMA.webp",
-    video: "/assets/videos/medical-devices.mp4",
+    image: "/assets/images/athena-accelerators-poster.webp",
+    video: "/assets/videos/athena-accelerators.mp4",
     alt: "Purpose Built Manufacturing Accelerators",
   },
   {
@@ -348,13 +348,13 @@ export default function HeroCarousel() {
                 <div
                   key={slide.id}
                   aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 max-w-3xl space-y-3 transition-all duration-500 sm:space-y-4 ${
+                  className={`col-start-1 row-start-1 max-w-xl space-y-3 transition-all duration-500 sm:space-y-4 lg:max-w-[580px] ${
                     isActive
                       ? "relative z-10 translate-y-0 opacity-100"
                       : "pointer-events-none translate-y-3 opacity-0"
                   }`}
                 >
-                  <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(4,10,26,0.72)] sm:text-4xl lg:text-[clamp(2.25rem,3.3vw,3.35rem)]">
+                  <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(4,10,26,0.72)] sm:text-4xl lg:text-[clamp(2.15rem,3.1vw,3.15rem)]">
                     {slide.titlePrefix}{" "}
                     <span
                       className={
@@ -367,7 +367,7 @@ export default function HeroCarousel() {
                     </span>
                   </HeadingTag>
 
-                  <p className="max-w-2xl text-sm leading-relaxed text-slate-200/95 drop-shadow-[0_1px_10px_rgba(4,10,26,0.8)] sm:text-[15px] lg:text-base">
+                  <p className="max-w-lg text-sm leading-relaxed text-slate-200/95 drop-shadow-[0_1px_10px_rgba(4,10,26,0.8)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
                     {slide.desc}
                   </p>
 

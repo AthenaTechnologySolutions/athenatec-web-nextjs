@@ -179,8 +179,9 @@ export default function EcoAccelerator() {
       <HeroSection
         title="Purpose Built Manufacturing Accelerators"
         description="Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shop Floor productivity, quality validation, and operational efficiency—without replacing your existing MES."
-        image="/assets/images/AMA.webp"
-        align="center"
+        image="/assets/images/athena-accelerators-poster.webp"
+        video="/assets/videos/athena-accelerators.mp4"
+        align="left"
         buttonText="Explore Our Accelerators"
         buttonLink="#accelerator-portfolio"
         secondaryButtonText="Request a Demo"
