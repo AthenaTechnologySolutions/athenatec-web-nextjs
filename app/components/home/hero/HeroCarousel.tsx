@@ -16,7 +16,7 @@ import {
   UsersRound,
 } from "lucide-react";
 
-const SLIDE_INTERVAL_MS = 7000;
+const SLIDE_INTERVAL_MS = 15000;
 
 type HeroSlide = {
   id: string;
@@ -87,8 +87,8 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/siemens-alliance-poster.webp",
-    video: "/assets/videos/siemens-alliance.mp4",
+    image: "/assets/images/siemens-alliance-slider-poster.webp",
+    video: "/assets/videos/siemens-alliance-slider.mp4",
     alt: "Siemens Alliance Partner Opcenter MES",
   },
   {
@@ -164,6 +164,7 @@ export default function HeroCarousel() {
   const [renderDeferredMedia, setRenderDeferredMedia] = useState(false);
 
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const prevSlideRef = useRef<number>(0);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const isSwiping = useRef(false);
@@ -209,9 +210,15 @@ export default function HeroCarousel() {
 
   // Sync background video playback across every slide
   useEffect(() => {
+    const slideChanged = prevSlideRef.current !== activeSlide;
+    prevSlideRef.current = activeSlide;
+
     videoRefs.current.forEach((vid, idx) => {
       if (!vid) return;
       if (idx === activeSlide && isPlaying) {
+        if (slideChanged) {
+          vid.currentTime = 0;
+        }
         vid.play().catch(() => {});
       } else {
         vid.pause();
@@ -310,7 +317,6 @@ export default function HeroCarousel() {
               <source src={slide.video} type="video/mp4" />
             </video>
 
-            {/* Editorial gradient scrims: crisp left-side legibility + vivid right-side video motion */}
             <div
               aria-hidden
               className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,10,24,0.95)_0%,rgba(5,12,28,0.84)_38%,rgba(5,12,28,0.48)_64%,rgba(5,12,28,0.16)_88%,rgba(5,12,28,0.32)_100%)]"
