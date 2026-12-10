@@ -208,6 +208,7 @@ We will continue to work together with Athena to carry out continuous process im
 ];
 
 const logos = [
+  "/assets/Clients/Lumentum.webp",
   "/assets/Clients/Conformis.webp",
   "/assets/Clients/Dexcom.webp",
   "/assets/Clients/Edtech.webp",
@@ -215,7 +216,6 @@ const logos = [
   "/assets/Clients/Enovix.webp",
   "/assets/Clients/Finisar.webp",
   "/assets/Clients/InnovaFlex_Foundry.webp",
-  "/assets/Clients/Lumentum.webp",
   "/assets/Clients/Marki.webp",
   "/assets/Clients/Miasole.webp",
   "/assets/Clients/mission-solar.webp",
@@ -453,26 +453,6 @@ export default function SiemensOpcenter() {
           </div>
         </div>
       </section>
-      <section className="soc-team">
-        <div className="soc-team__container">
-          <h2 className="soc-team__title">
-            Siemens Opcenter MES Delivery Team and Center of Excellence
-          </h2>
-
-          <div className="soc-team__image">
-            <Image
-              src="/assets/images/siemens-img.webp"
-              alt="Athena Opcenter Team"
-              width={700}
-              height={470}
-              sizes="(max-width: 768px) 100vw, 700px"
-              className="w-full h-auto object-cover"
-              quality={75}
-            />
-          </div>
-        </div>
-      </section>
-
       <section className="soc-factory">
         <div className="soc-factory__container">
           <h2 className="soc-factory__title">
@@ -513,15 +493,6 @@ export default function SiemensOpcenter() {
                   Factory’.
                 </strong>
               </p>
-            </div>
-            <div className="relative mt-8 aspect-[5/3] w-full max-w-[1000px] m-auto">
-              <Image
-                src="/assets/images/02-8.webp"
-                alt="Factory System Integration Diagram"
-                fill
-                sizes="(max-width: 1024px) 100vw, 1000px"
-                className="rounded-lg object-contain"
-              />
             </div>
           </div>
         </div>
@@ -592,7 +563,7 @@ export default function SiemensOpcenter() {
       <section className="clients-section">
         <div className="container">
           <div className="clients-header">
-            <h2 className="clients-title">Siemens Opcenter MES Customer Proof</h2>
+            <h2 className="clients-title">Siemens Opcenter MES Customer</h2>
           </div>
           <div className="logos-grid">
             {logos.map((logo, index) => (

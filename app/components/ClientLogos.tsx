@@ -6,6 +6,7 @@ export type ClientLogo = {
 };
 
 export const logos: ClientLogo[] = [
+  { src: "/assets/Clients/Lumentum.webp", name: "Lumentum" },
   { src: "/assets/Clients/Conformis.webp", name: "Conformis" },
   { src: "/assets/Clients/Dexcom.webp", name: "Dexcom" },
   { src: "/assets/Clients/Edtech.webp", name: "EdTech" },
@@ -16,7 +17,6 @@ export const logos: ClientLogo[] = [
     src: "/assets/Clients/InnovaFlex_Foundry.webp",
     name: "InnovaFlex Foundry",
   },
-  { src: "/assets/Clients/Lumentum.webp", name: "Lumentum" },
   { src: "/assets/Clients/Marki.webp", name: "Marki Microwave" },
   { src: "/assets/Clients/Miasole.webp", name: "MiaSole" },
   { src: "/assets/Clients/mission-solar.webp", name: "Mission Solar" },

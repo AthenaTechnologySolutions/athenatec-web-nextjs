@@ -1,3 +1,10 @@
+const EXPERIENCE_BASE_YEAR = 2026;
+
+export function getYearsExperience(baseYears: number): number {
+  const currentYear = new Date().getFullYear();
+  return Math.max(baseYears, baseYears + (currentYear - EXPERIENCE_BASE_YEAR));
+}
+
 export type LeaderProfile = {
   id: string;
   slug: string;
@@ -10,6 +17,7 @@ export type LeaderProfile = {
   twitterUrl?: string;
   achievements?: string[];
   expertise?: string[];
+  baseYearsExperience?: number;
   yearsExperience?: number;
   quote?: string;
   philosophy?: string;
@@ -35,7 +43,8 @@ export const leadershipProfiles: LeaderProfile[] = [
     ],
     profileImage: "/assets/images/Senthil.webp",
     linkedinUrl: "https://www.linkedin.com/in/senthil-ranganathan-6168406/",
-    yearsExperience: 25,
+    baseYearsExperience: 25,
+    yearsExperience: getYearsExperience(25),
     
     group: "leadership",
     photoWidth: "265px",
@@ -50,12 +59,13 @@ export const leadershipProfiles: LeaderProfile[] = [
       "Peter Nakaso is an accomplished commercial and technical leader specializing in MES services strategy and enterprise‑scale manufacturing transformation. As VP of Sales at Athena Technology, he leads organizations through the full MES lifecycle from early discovery and solution architecture to implementation, optimization, and long-term operational support.",
     fullBio: [
       "Peter Nakaso is an accomplished commercial and technical leader specializing in MES services strategy and enterprise‑scale manufacturing transformation. As VP of Sales at Athena Technology, he leads organizations through the full MES lifecycle from early discovery and solution architecture to implementation, optimization, and long-term operational support.",
-      "With more than 30 years of experience across manufacturing systems, automation, enterprise integrations, production implementations, and multi‑site MES rollouts, Peter brings a blend of strategic insight and operational expertise. His work spans high‑precision and regulated sectors focusing on electronics, semiconductor, and medical device manufacturing, where compliance, scalability, and execution excellence are essential.",
+      `With more than ${getYearsExperience(30)} years of experience across manufacturing systems, automation, enterprise integrations, production implementations, and multi‑site MES rollouts, Peter brings a blend of strategic insight and operational expertise. His work spans high‑precision and regulated sectors focusing on electronics, semiconductor, and medical device manufacturing, where compliance, scalability, and execution excellence are essential.`,
       "Peter partners with executive teams to modernize production, strengthen digital capabilities, and deliver measurable operational outcomes in complex, highly regulated environments.",
     ],
     profileImage: "/assets/images/Peter-Picture.webp",
     linkedinUrl: "https://www.linkedin.com/in/peter-nakaso-b242631/",
-    yearsExperience: 30,
+    baseYearsExperience: 30,
+    yearsExperience: getYearsExperience(30),
     
     group: "leadership",
     photoWidth: "265px",
@@ -69,15 +79,16 @@ export const leadershipProfiles: LeaderProfile[] = [
     name: "Chaitra Raviprakash",
     designation: "Director of Manufacturing Systems (Opcenter COE) & Site Head",
     shortBio:
-      "Chaitra Raviprakash is the Director of Manufacturing Systems and leads the Opcenter Center of Excellence at Athena Technology Solutions. With over 19+ years of experience in Manufacturing Execution Systems (MES) and digital manufacturing transformation, she has successfully led and delivered large-scale manufacturing programs across semiconductor, medical device, electronics, battery, solar, and discrete manufacturing industries.",
+      `Chaitra Raviprakash is the Director of Manufacturing Systems and leads the Opcenter Center of Excellence at Athena Technology Solutions. With over ${getYearsExperience(20)}+ years of experience in Manufacturing Execution Systems (MES) and digital manufacturing transformation, she has successfully led and delivered large-scale manufacturing programs across semiconductor, medical device, electronics, battery, solar, and discrete manufacturing industries.`,
     fullBio: [
-      "Chaitra Raviprakash is the Director of Manufacturing Systems and leads the Opcenter Center of Excellence at Athena Technology Solutions. With over 19+ years of experience in Manufacturing Execution Systems (MES) and digital manufacturing transformation, she has successfully led and delivered large-scale manufacturing programs across semiconductor, medical device, electronics, battery, solar, and discrete manufacturing industries.",
+      `Chaitra Raviprakash is the Director of Manufacturing Systems and leads the Opcenter Center of Excellence at Athena Technology Solutions. With over ${getYearsExperience(20)}+ years of experience in Manufacturing Execution Systems (MES) and digital manufacturing transformation, she has successfully led and delivered large-scale manufacturing programs across semiconductor, medical device, electronics, battery, solar, and discrete manufacturing industries.`,
       "She brings deep expertise in Siemens Opcenter MES solutions and previously Camstar MES platforms, with extensive experience in MES implementations, upgrades, manufacturing process digitalization, enterprise integrations, and multi-site deployment strategies. Throughout her career, Chaitra has worked closely with global manufacturers to modernize manufacturing operations, improve operational visibility, and accelerate digital transformation initiatives across complex manufacturing environments.",
       "At Athena, Chaitra has played a key role in building and expanding the company’s Opcenter practice and delivery capabilities. She also architected several of Athena’s purpose-built MES accelerators focused on engineering change management, master data synchronization, automated testing, and intelligent manufacturing workflows designed to help customers accelerate implementations, reduce operational complexity, and improve scalability. Known for her strong industry knowledge and practical execution approach, she actively collaborates with customers and technology partners to drive scalable and connected manufacturing transformation initiatives.",
     ],
     profileImage: "/assets/images/Media1.webp",
     linkedinUrl: "https://www.linkedin.com/in/chaitra-raviprakash-21464217/",
-    yearsExperience: 18,
+    baseYearsExperience: 20,
+    yearsExperience: getYearsExperience(20),
     
     group: "leadership",
     photoWidth: "280px",
@@ -112,17 +123,18 @@ export const leadershipProfiles: LeaderProfile[] = [
       "Advises on partner strategy, go-to-market positioning, alliances, and operational software ecosystems.",
     fullBio: [
       "Maryanne Steidinger is a member of Athena's Advisory Board, where she concentrates on partner strategy, go-to-market planning, strategic alliances, marketing, and positioning.",
-      "Maryanne has a strong background in operational software and industrial controls, with more than 35 years in marketing and partner management.",
+      `Maryanne has a strong background in operational software and industrial controls, with more than ${getYearsExperience(35)} years in marketing and partner management.`,
       "Her experience includes leadership roles and ecosystem work with companies including Siemens, Rockwell, and Schneider Electric, giving Athena valuable perspective on industrial technology partnerships and market alignment.",
     ],
     profileImage: "/assets/images/maryy.webp",
     achievements: [
-      "35+ years across operational software and industrial controls",
+      `${getYearsExperience(35)}+ years across operational software and industrial controls`,
       "Built partner and alliance strategies with major industrial technology companies",
       "Advises Athena on positioning, ecosystem strategy, and go-to-market execution",
     ],
     expertise: ["Partner strategy", "Strategic alliances", "Industrial software", "Go-to-market"],
-    yearsExperience: 35,
+    baseYearsExperience: 35,
+    yearsExperience: getYearsExperience(35),
     philosophy:
       "Maryanne brings a market-aware advisory style that connects strong positioning with meaningful partner ecosystems.",
     milestones: [
@@ -154,7 +166,8 @@ export const leadershipProfiles: LeaderProfile[] = [
       "Supported lean, transparent, data-driven delivery practices",
     ],
     expertise: ["Manufacturing operations", "Systems integration", "Lean principles", "Operational strategy"],
-    yearsExperience: 30,
+    baseYearsExperience: 30,
+    yearsExperience: getYearsExperience(30),
     philosophy:
       "Ed's advisory approach emphasizes operational clarity, lean execution, and decisions grounded in evidence.",
     milestones: [

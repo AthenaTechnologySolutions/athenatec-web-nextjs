@@ -23,16 +23,47 @@ type HeroSlide = {
   tabLabel: string;
   titlePrefix: string;
   titleAccent: string;
-  titleAccentTone?: "cyan" | "gold";
+  titleAccentTone?: "cyan" | "gold" | "siemens";
   desc: string;
   cta: string;
   link: string;
   secondaryCta: string;
   secondaryLink: string;
   image: string;
-  video: string;
+  video?: string;
   alt: string;
 };
+
+const acceleratorHighlights = [
+  {
+    title: "ECO Redliner",
+    subtitle: "Visual BOM & Routing Comparison",
+    tone: "gold" as const,
+    widthClass: "w-[88%]",
+    delay: "0s",
+  },
+  {
+    title: "Master Data Migrator",
+    subtitle: "Automated MES Master Data Sync",
+    tone: "blue" as const,
+    widthClass: "w-[78%]",
+    delay: "0.4s",
+  },
+  {
+    title: "Automation Scripting Tool",
+    subtitle: "Automated ECO & Rule Validation",
+    tone: "gold" as const,
+    widthClass: "w-[68%]",
+    delay: "0.8s",
+  },
+  {
+    title: "Shop Floor Mobility Accelerator",
+    subtitle: "MES Transactions on Handheld Devices",
+    tone: "blue" as const,
+    widthClass: "w-[84%]",
+    delay: "1.2s",
+  },
+];
 
 const slides: HeroSlide[] = [
   {
@@ -82,6 +113,7 @@ const slides: HeroSlide[] = [
     tabLabel: "Siemens Alliance",
     titlePrefix: "Siemens",
     titleAccent: "Alliance Partner",
+    titleAccentTone: "siemens",
     desc: "Experienced in implementing and upgrading Opcenter MES across versions, from Camstar 3.2 to Opcenter 2410, ensuring seamless transitions and optimized performance.",
     cta: "Siemens Opcenter MES implementation",
     link: "/siemens-opcenter-mes",
@@ -102,7 +134,6 @@ const slides: HeroSlide[] = [
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
     image: "/assets/images/athena-accelerators-poster.webp",
-    video: "/assets/videos/athena-accelerators.mp4",
     alt: "Purpose Built Manufacturing Accelerators",
   },
   {
@@ -130,11 +161,13 @@ type MetricItem = {
   icon: React.ElementType;
 };
 
+const yearsInBusiness = Math.max(15, new Date().getFullYear() - 2011);
+
 const statItems: MetricItem[] = [
   {
     title: "Founded",
     value: 2011,
-    subtitle: "15+ years experience",
+    subtitle: `${yearsInBusiness}+ years experience`,
     icon: Building2,
   },
   {
@@ -299,35 +332,45 @@ export default function HeroCarousel() {
               fetchPriority={idx === 0 ? "high" : "low"}
               sizes="100vw"
               quality={90}
-              className="object-cover object-center opacity-90"
+              className="object-cover object-center opacity-100"
             />
 
-            <video
-              ref={(el) => {
-                videoRefs.current[idx] = el;
-              }}
-              autoPlay={idx === 0}
-              muted
-              loop
-              playsInline
-              preload={idx === 0 ? "auto" : "metadata"}
-              poster={slide.image}
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-95"
-            >
-              <source src={slide.video} type="video/mp4" />
-            </video>
+            {slide.video && (
+              <video
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                }}
+                autoPlay={idx === 0}
+                muted
+                loop
+                playsInline
+                preload={idx === 0 ? "auto" : "metadata"}
+                poster={slide.image}
+                className="absolute inset-0 h-full w-full object-cover object-center opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu"
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
+            )}
 
             <div
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,10,24,0.95)_0%,rgba(5,12,28,0.84)_38%,rgba(5,12,28,0.48)_64%,rgba(5,12,28,0.16)_88%,rgba(5,12,28,0.32)_100%)]"
+              className={`absolute inset-0 ${
+                slide.id === "siemens-alliance"
+                  ? "bg-[linear-gradient(90deg,rgba(0,0,40,0.68)_0%,rgba(0,0,40,0.40)_38%,rgba(0,55,70,0.12)_64%,transparent_88%)]"
+                  : "bg-[linear-gradient(90deg,rgba(4,10,24,0.72)_0%,rgba(5,12,28,0.44)_38%,rgba(5,12,28,0.14)_64%,transparent_88%)]"
+              }`}
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_42%,rgba(23,172,228,0.16)_0%,transparent_58%)]"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_44%,rgba(2,8,23,0.48)_0%,rgba(2,8,23,0.22)_42%,transparent_70%)]"
             />
             <div
               aria-hidden
-              className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,10,24,0.58)_0%,transparent_24%,transparent_58%,rgba(4,10,24,0.9)_100%)]"
+              className={`absolute inset-0 ${
+                slide.id === "siemens-alliance"
+                  ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.22)_0%,transparent_22%,transparent_66%,rgba(0,0,40,0.55)_100%)]"
+                  : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
+              }`}
             />
           </div>
         );
@@ -342,60 +385,128 @@ export default function HeroCarousel() {
       <div className="relative z-10 mx-auto flex h-full min-h-[100svh] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:min-h-0 lg:px-8">
         <div className="flex flex-1 flex-col justify-center pb-2 pt-[84px] sm:pt-[92px] lg:pt-[84px]">
           {/* Slide Text Area (CSS Grid stack avoids fixed tall height overflow) */}
-          <div className="grid items-center">
-            {slides.map((slide, idx) => {
-              const isActive = activeSlide === idx;
-              const HeadingTag = idx === 0 ? "h1" : "h2";
+          <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,580px)_1fr]">
+            <div className="grid items-center">
+              {slides.map((slide, idx) => {
+                const isActive = activeSlide === idx;
+                const HeadingTag = idx === 0 ? "h1" : "h2";
 
-              return (
-                <div
-                  key={slide.id}
-                  aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 max-w-xl space-y-3 transition-all duration-500 sm:space-y-4 lg:max-w-[580px] ${
-                    isActive
-                      ? "relative z-10 translate-y-0 opacity-100"
-                      : "pointer-events-none translate-y-3 opacity-0"
-                  }`}
-                >
-                  <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_2px_18px_rgba(4,10,26,0.72)] sm:text-4xl lg:text-[clamp(2.15rem,3.1vw,3.15rem)]">
-                    {slide.titlePrefix}{" "}
-                    <span
-                      className={
-                        slide.titleAccentTone === "gold"
-                          ? "bg-[linear-gradient(90deg,#f5c718_0%,#fde047_60%,#fef08a_100%)] bg-clip-text text-transparent"
-                          : "bg-[linear-gradient(90deg,#38bdf8_0%,#17ace4_55%,#7dd7f7_100%)] bg-clip-text text-transparent"
-                      }
-                    >
-                      {slide.titleAccent}
-                    </span>
-                  </HeadingTag>
+                return (
+                  <div
+                    key={slide.id}
+                    aria-hidden={!isActive}
+                    className={`col-start-1 row-start-1 max-w-xl space-y-3 transition-all duration-500 sm:space-y-4 lg:max-w-[580px] ${
+                      isActive
+                        ? "relative z-10 translate-y-0 opacity-100"
+                        : "pointer-events-none translate-y-3 opacity-0"
+                    }`}
+                  >
+                    <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(2,8,23,0.95)] sm:text-4xl lg:text-[clamp(2.15rem,3.1vw,3.15rem)]">
+                      {slide.titleAccentTone === "siemens" ? (
+                        <>
+                          <span className="bg-[linear-gradient(90deg,#009999_0%,#00c7c7_55%,#5eead4_100%)] bg-clip-text text-transparent">
+                            {slide.titlePrefix}
+                          </span>{" "}
+                          <span className="text-white">{slide.titleAccent}</span>
+                        </>
+                      ) : (
+                        <>
+                          {slide.titlePrefix}{" "}
+                          <span
+                            className={
+                              slide.titleAccentTone === "gold"
+                                ? "bg-[linear-gradient(90deg,#f5c718_0%,#fde047_60%,#fef08a_100%)] bg-clip-text text-transparent"
+                                : "bg-[linear-gradient(90deg,#38bdf8_0%,#17ace4_55%,#7dd7f7_100%)] bg-clip-text text-transparent"
+                            }
+                          >
+                            {slide.titleAccent}
+                          </span>
+                        </>
+                      )}
+                    </HeadingTag>
 
-                  <p className="max-w-lg text-sm leading-relaxed text-slate-200/95 drop-shadow-[0_1px_10px_rgba(4,10,26,0.8)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
-                    {slide.desc}
-                  </p>
+                    <p className="max-w-lg text-sm leading-relaxed text-slate-100 drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
+                      {slide.desc}
+                    </p>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    <Link
-                      href={slide.link}
-                      tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#0b1930] shadow-[0_10px_28px_rgba(0,0,0,0.3)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#17ace4] hover:text-white sm:px-5 sm:py-3"
-                    >
-                      <span>{slide.cta}</span>
-                      <ChevronsRight size={16} />
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <Link
+                        href={slide.link}
+                        tabIndex={isActive ? 0 : -1}
+                        className={`group inline-flex items-center gap-2 rounded-lg border-2 px-4 py-2.5 text-sm font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white sm:px-5 sm:py-3 ${
+                          slide.id === "siemens-alliance"
+                            ? "border-[#009999] bg-[#009999] text-white hover:shadow-[0_0_24px_rgba(0,199,199,0.5)]"
+                            : "border-[#38bdf8] bg-[#38bdf8] text-[#061428] hover:shadow-[0_0_24px_rgba(56,189,248,0.55)]"
+                        }`}
+                      >
+                        <span>{slide.cta}</span>
+                        <ChevronsRight
+                          size={16}
+                          className="transition-transform duration-200 group-hover:translate-x-1"
+                        />
+                      </Link>
 
-                    <Link
-                      href={slide.secondaryLink}
-                      tabIndex={isActive ? 0 : -1}
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#17ace4] hover:bg-white/15 sm:px-5 sm:py-3"
-                    >
-                      <span>{slide.secondaryCta}</span>
-                      <ArrowRight size={15} />
-                    </Link>
+                      <Link
+                        href={slide.secondaryLink}
+                        tabIndex={isActive ? 0 : -1}
+                        className={`inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:px-5 sm:py-3 ${
+                          slide.id === "siemens-alliance"
+                            ? "hover:border-[#009999]"
+                            : "hover:border-[#17ace4]"
+                        }`}
+                      >
+                        <span>{slide.secondaryCta}</span>
+                        <ArrowRight size={15} />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
+
+            {slides[activeSlide].id === "manufacturing-accelerators" && (
+              <div className="flex flex-col gap-2.5 lg:ml-auto lg:w-full lg:max-w-[540px]">
+                {acceleratorHighlights.map((item) => {
+                  const isGold = item.tone === "gold";
+                  return (
+                    <Link
+                      key={item.title}
+                      href="/accelerators#accelerator-portfolio"
+                      className="group flex items-center justify-between gap-4 rounded-xl border border-white/15 bg-[#061329]/72 px-4 py-3 backdrop-blur-xl shadow-[0_10px_28px_rgba(2,8,20,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#38bdf8]/60 hover:bg-[#091d3f]/88"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span
+                          className={`h-3 w-3 shrink-0 rounded-full ${
+                            isGold
+                              ? "bg-[#f5b932] shadow-[0_0_10px_rgba(245,185,50,0.75)]"
+                              : "bg-[#38bdf8] shadow-[0_0_10px_rgba(56,189,248,0.75)]"
+                          }`}
+                        />
+                        <div className="min-w-0">
+                          <h3 className="truncate text-xs font-bold text-white transition-colors group-hover:text-[#7dd7f7] sm:text-sm">
+                            {item.title}
+                          </h3>
+                          <p className="truncate text-[11px] text-slate-300/85">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="hidden h-2.5 w-36 shrink-0 overflow-hidden rounded-full bg-white/10 sm:block lg:w-44">
+                        <div
+                          className={`accelerator-bar-fill h-full rounded-full ${item.widthClass} ${
+                            isGold
+                              ? "bg-gradient-to-r from-[#d97706] via-[#f59e0b] to-[#fde047]"
+                              : "bg-gradient-to-r from-[#0284c7] via-[#17ace4] to-[#7dd7f7]"
+                          }`}
+                          style={{ animationDelay: item.delay }}
+                        />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Sleek Divider + Unified Control Dock & Slide Progress Indicators */}
@@ -454,9 +565,11 @@ export default function HeroCarousel() {
                         <span
                           key={`${activeSlide}-${isPlaying ? "run" : "pause"}`}
                           aria-hidden
-                          className={`hero-progress-bar absolute inset-y-0 left-0 rounded-full bg-[#17ace4] ${
-                            !isPlaying ? "is-paused" : ""
-                          }`}
+                          className={`hero-progress-bar absolute inset-y-0 left-0 rounded-full ${
+                            slides[activeSlide].id === "siemens-alliance"
+                              ? "bg-[#009999]"
+                              : "bg-[#17ace4]"
+                          } ${!isPlaying ? "is-paused" : ""}`}
                           style={{ animationDuration: `${SLIDE_INTERVAL_MS}ms` }}
                         />
                       )}
@@ -473,12 +586,14 @@ export default function HeroCarousel() {
 
         {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
         <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
-          <div className="mb-2.5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-gradient-to-r from-white/20 via-white/10 to-transparent" />
-            <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7dd7f7] sm:text-xs">
-              A Decade of Delivering Manufacturing Excellence
-            </h2>
-            <div className="h-px flex-1 bg-gradient-to-l from-white/20 via-white/10 to-transparent" />
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/25 to-[#38bdf8]/50" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#061329]/70 px-3.5 py-1 backdrop-blur-md shadow-[0_4px_20px_rgba(4,12,30,0.35)]">
+              <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
+                A Decade of Delivering Manufacturing Excellence
+              </h2>
+            </div>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/25 to-[#38bdf8]/50" />
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
@@ -535,24 +650,28 @@ function MetricCard({ item }: { item: MetricItem }) {
   return (
     <div
       ref={ref}
-      className="group relative overflow-hidden rounded-2xl border border-white/80 bg-white/95 p-3.5 backdrop-blur-md shadow-[0_12px_32px_rgba(4,12,30,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#7dd7f7] hover:shadow-[0_18px_40px_rgba(23,172,228,0.22)] sm:p-4"
+      className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#061329]/70 p-3.5 backdrop-blur-xl shadow-[0_12px_32px_rgba(2,8,20,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-[#38bdf8]/60 hover:bg-[#081a38]/85 hover:shadow-[0_18px_40px_rgba(23,172,228,0.22)] sm:p-4"
     >
       <div
         aria-hidden
-        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#17ace4] to-[#1c4584] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
       />
-      <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#eaf8fe] text-[#1c4584] transition duration-300 group-hover:bg-[#17ace4] group-hover:text-white group-hover:shadow-sm">
-        <Icon size={16} strokeWidth={2.2} />
+      <div className="flex items-start gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/30 bg-[#17ace4]/15 text-[#7dd7f7] transition duration-300 group-hover:border-[#38bdf8] group-hover:bg-[#38bdf8] group-hover:text-[#061428] group-hover:shadow-[0_0_16px_rgba(56,189,248,0.4)]">
+          <Icon size={17} strokeWidth={2.2} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7dd7f7]/90 sm:text-[11px]">
+            {title}
+          </p>
+          <p className="mt-0.5 text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
+            {isNumeric ? `${count}${suffix}` : value}
+          </p>
+          <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-300/90 sm:text-xs">
+            {subtitle}
+          </p>
+        </div>
       </div>
-      <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-[11px]">
-        {title}
-      </p>
-      <p className="mt-0.5 text-xl font-extrabold tracking-tight text-[#15356e] tabular-nums sm:text-2xl">
-        {isNumeric ? `${count}${suffix}` : value}
-      </p>
-      <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-600 sm:text-xs">
-        {subtitle}
-      </p>
     </div>
   );
 }

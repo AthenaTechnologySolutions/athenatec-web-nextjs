@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import type { LeaderProfile } from "@/app/data/leadership";
+import { getYearsExperience, type LeaderProfile } from "@/app/data/leadership";
 import {
   leadershipPageReveal,
   leadershipStagger,
@@ -113,9 +113,14 @@ export default function LeadershipDetail({
             </motion.div>
 
             <motion.div className="leader-detail__metrics" variants={leadershipPageReveal}>
-              {leader.yearsExperience && (
+              {(leader.baseYearsExperience || leader.yearsExperience) && (
                 <div>
-                  <strong>{leader.yearsExperience}+</strong>
+                  <strong>
+                    {leader.baseYearsExperience
+                      ? getYearsExperience(leader.baseYearsExperience)
+                      : leader.yearsExperience}
+                    +
+                  </strong>
                   <span>Years Experience</span>
                 </div>
               )}

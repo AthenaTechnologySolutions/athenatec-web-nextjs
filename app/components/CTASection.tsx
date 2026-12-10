@@ -48,7 +48,7 @@ export default function CTASection({
 
         <Link
           href={internalHref(buttonLink)}
-          className="inline-block bg-[#17ace4] hover:bg-[#1c4584] transition-all duration-300 px-8 py-3 rounded-full font-semibold hover:-translate-y-1"
+          className="inline-block rounded-full border-2 border-[#38bdf8] bg-[#38bdf8] px-8 py-3 font-semibold text-[#061428] transition-all duration-300 hover:-translate-y-1 hover:border-white hover:shadow-[0_0_24px_rgba(56,189,248,0.55)]"
         >
           {buttonText}
         </Link>

@@ -67,9 +67,9 @@ export default function GallerySection({
               </div>
 
                <div className="gallery-card__footer">
-                <span className="gallery-card__index">
+                {/* <span className="gallery-card__index">
                   {String(index + 1).padStart(2, "0")}
-                </span>
+                </span> */}
                 <h3 className="gallery-card__title">{item.title}</h3>
                 <span className="gallery-card__cta">View Photos →</span>
               </div>
