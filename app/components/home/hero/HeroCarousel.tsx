@@ -91,7 +91,7 @@ const slides: HeroSlide[] = [
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
     image: "/assets/images/aboutus.webp",
-    video: "/assets/videos/discrete.mp4",
+    video: "/assets/videos/about-us-video.mp4",
     alt: "About Athena Industry 4.0 Enterprise Manufacturing Solutions",
   },
   {
@@ -120,7 +120,7 @@ const slides: HeroSlide[] = [
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
     image: "/assets/images/siemens-alliance-slider-poster.webp",
-    video: "/assets/videos/siemens-alliance-slider.mp4",
+    video: "/assets/videos/siemens-alliance-hero.mp4",
     alt: "Siemens Alliance Partner Opcenter MES",
   },
   {
@@ -586,24 +586,134 @@ export default function HeroCarousel() {
 
         {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
         <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
-          <div className="mb-3 flex items-center justify-center gap-3">
-            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/25 to-[#38bdf8]/50" />
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#061329]/70 px-3.5 py-1 backdrop-blur-md shadow-[0_4px_20px_rgba(4,12,30,0.35)]">
-              <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
-                A Decade of Delivering Manufacturing Excellence
-              </h2>
-            </div>
-            <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/25 to-[#38bdf8]/50" />
-          </div>
+          <div className="">01
+            {/* Subtle Dark Navy & Cyan Ambient Glows */}
+      <div
+              aria-hidden
+              className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#17ace4]/12 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+            />
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
-            {statItems.map((item) => (
-              <MetricCard key={item.title} item={item} />
-            ))}
+            {/* Subtle Digital Globe Watermark */}
+            <DigitalGlobeBackdrop />
+
+            <div className="relative z-10">
+              <div className="mb-3 flex items-center justify-center gap-3">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-cyan-400/45" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#061530]/75 px-3.5 py-1 shadow-[0_0_20px_rgba(6,182,212,0.12),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
+                  <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
+                    A Decade of Delivering Manufacturing Excellence
+                  </h2>
+                </div>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/15 to-cyan-400/45" />
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
+                {statItems.map((item) => (
+                  <MetricCard key={item.title} item={item} />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Subtle wireframe digital globe backdrop with cyan network nodes. */
+function DigitalGlobeBackdrop() {
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
+      <svg
+        viewBox="0 0 600 300"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute left-1/2 top-1/2 h-[340px] w-[680px] -translate-x-1/2 -translate-y-1/2 opacity-[0.22] sm:h-[380px] sm:w-[760px]"
+      >
+        <defs>
+          <radialGradient id="globeGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.32" />
+            <stop offset="55%" stopColor="#0ea5e9" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#040d21" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="globeStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#67e8f9" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#38bdf8" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#0284c7" stopOpacity="0.15" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft ambient globe glow */}
+        <circle cx="300" cy="150" r="145" fill="url(#globeGlow)" />
+
+        {/* Outer sphere & meridian/parallel wireframe */}
+        <circle cx="300" cy="150" r="120" stroke="url(#globeStroke)" strokeWidth="1" />
+        <ellipse cx="300" cy="150" rx="88" ry="120" stroke="#38bdf8" strokeOpacity="0.3" strokeWidth="0.85" />
+        <ellipse cx="300" cy="150" rx="48" ry="120" stroke="#38bdf8" strokeOpacity="0.25" strokeWidth="0.85" />
+        <line x1="300" y1="30" x2="300" y2="270" stroke="#38bdf8" strokeOpacity="0.25" strokeWidth="0.85" />
+
+        <ellipse cx="300" cy="150" rx="120" ry="34" stroke="#67e8f9" strokeOpacity="0.35" strokeWidth="0.9" />
+        <ellipse cx="300" cy="112" rx="112" ry="26" stroke="#38bdf8" strokeOpacity="0.24" strokeWidth="0.8" />
+        <ellipse cx="300" cy="188" rx="112" ry="26" stroke="#38bdf8" strokeOpacity="0.24" strokeWidth="0.8" />
+        <ellipse cx="300" cy="76" rx="84" ry="16" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="0.75" />
+        <ellipse cx="300" cy="224" rx="84" ry="16" stroke="#38bdf8" strokeOpacity="0.2" strokeWidth="0.75" />
+
+        {/* Subtle orbital ring */}
+        <ellipse
+          cx="300"
+          cy="150"
+          rx="168"
+          ry="44"
+          transform="rotate(-12 300 150)"
+          stroke="#67e8f9"
+          strokeOpacity="0.25"
+          strokeWidth="0.85"
+          strokeDasharray="4 6"
+        />
+
+        {/* Glowing cyan network nodes */}
+        <circle cx="222" cy="118" r="2.5" fill="#67e8f9" />
+        <circle cx="222" cy="118" r="6" fill="#22d3ee" fillOpacity="0.25" />
+        <circle cx="348" cy="102" r="2.5" fill="#67e8f9" />
+        <circle cx="348" cy="102" r="6" fill="#22d3ee" fillOpacity="0.25" />
+        <circle cx="382" cy="166" r="2.5" fill="#67e8f9" />
+        <circle cx="382" cy="166" r="6" fill="#22d3ee" fillOpacity="0.25" />
+        <circle cx="256" cy="184" r="2" fill="#38bdf8" />
+        <circle cx="312" cy="144" r="2" fill="#67e8f9" />
+
+        {/* Subtle connecting arcs between nodes */}
+        <path
+          d="M222 118 Q 285 78 348 102"
+          stroke="#67e8f9"
+          strokeOpacity="0.45"
+          strokeWidth="0.9"
+          strokeDasharray="3 4"
+        />
+        <path
+          d="M348 102 Q 375 132 382 166"
+          stroke="#67e8f9"
+          strokeOpacity="0.4"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M222 118 Q 245 156 256 184"
+          stroke="#38bdf8"
+          strokeOpacity="0.35"
+          strokeWidth="0.85"
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -647,29 +757,77 @@ function MetricCard({ item }: { item: MetricItem }) {
     return () => observer.disconnect();
   }, [hasAnimated, isNumeric, value]);
 
+  const cardClipPath =
+    "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)";
+  const iconClipPath =
+    "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)";
+
   return (
     <div
       ref={ref}
-      className="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#061329]/70 p-3.5 backdrop-blur-xl shadow-[0_12px_32px_rgba(2,8,20,0.4)] transition-all duration-300 hover:-translate-y-1 hover:border-[#38bdf8]/60 hover:bg-[#081a38]/85 hover:shadow-[0_18px_40px_rgba(23,172,228,0.22)] sm:p-4"
+      className="group relative transition-transform duration-300 hover:-translate-y-1 drop-shadow-[0_10px_24px_rgba(2,8,23,0.45)] hover:drop-shadow-[0_14px_30px_rgba(6,182,212,0.28)]"
     >
+      {/* Outer chamfered geometric border */}
       <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
-      />
-      <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/30 bg-[#17ace4]/15 text-[#7dd7f7] transition duration-300 group-hover:border-[#38bdf8] group-hover:bg-[#38bdf8] group-hover:text-[#061428] group-hover:shadow-[0_0_16px_rgba(56,189,248,0.4)]">
-          <Icon size={17} strokeWidth={2.2} />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#7dd7f7]/90 sm:text-[11px]">
-            {title}
-          </p>
-          <p className="mt-0.5 text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
-            {isNumeric ? `${count}${suffix}` : value}
-          </p>
-          <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-300/90 sm:text-xs">
-            {subtitle}
-          </p>
+        style={{ clipPath: cardClipPath }}
+        className="h-full bg-gradient-to-br from-cyan-400/50 via-white/20 to-cyan-400/35 p-[1px] transition-all duration-300 group-hover:from-cyan-300/90 group-hover:via-cyan-400/45 group-hover:to-cyan-300/80"
+      >
+        {/* Inner transparent glass card */}
+        <div
+          style={{ clipPath: cardClipPath }}
+          className="relative flex h-full items-center overflow-hidden p-3.5 backdrop-blur-xl transition-colors duration-300 group-hover:bg-[#081b3d]/85 sm:p-4"
+        >
+          {/* Glass sheen overlay */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.09] via-transparent to-cyan-500/[0.06] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+          />
+          {/* Top cyan highlight bar */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/85 to-transparent opacity-70 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-opacity duration-300 group-hover:opacity-100"
+          />
+          <div className="relative z-10 flex items-center gap-3.5">
+            {/* Geometric chamfered icon badge */}
+            <div
+              style={{ clipPath: iconClipPath }}
+              className="shrink-0 bg-gradient-to-br from-cyan-300/70 via-cyan-400/35 to-cyan-500/60 p-[1px] shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 group-hover:from-cyan-200 group-hover:to-cyan-400 group-hover:shadow-[0_0_26px_rgba(34,211,238,0.6)]"
+            >
+              <div
+                style={{ clipPath: iconClipPath }}
+                className="flex h-12 w-12 items-center justify-center bg-[#071c3b]/90 text-cyan-300 transition-colors duration-300 group-hover:bg-cyan-400/20 group-hover:text-cyan-200 sm:h-[52px] sm:w-[52px]"
+              >
+                <Icon
+                  size={24}
+                  strokeWidth={2}
+                  className="drop-shadow-[0_0_10px_rgba(34,211,238,0.75)]"
+                />
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px] drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+                {title}
+              </p>
+              <p className="mt-0.5 text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
+                {isNumeric ? (
+                  <>
+                    {count}
+                    {suffix && (
+                      <span className="text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+                        {suffix}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  value
+                )}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-300/90 sm:text-xs">
+                {subtitle}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

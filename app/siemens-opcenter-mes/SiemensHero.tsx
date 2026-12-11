@@ -47,7 +47,7 @@ export default function SiemensHero() {
           poster="/assets/images/siemens-alliance-slider-poster.webp"
           className="absolute inset-0 h-full w-full object-cover object-[76%_center] opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu lg:object-center"
         >
-          <source src="/assets/videos/siemens-alliance-slider.mp4" type="video/mp4" />
+          <source src="/assets/videos/siemens-alliance-hero.mp4" type="video/mp4" />
         </video>
 
         {/* Left-focused Siemens Deep Blue (#000028) & Petrol (#009999) scrims */}
