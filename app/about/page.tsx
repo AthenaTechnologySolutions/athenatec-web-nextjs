@@ -186,24 +186,17 @@ We will continue to work together with Athena to carry out continuous process im
       />
       <section className="achievements">
         <div className="container">
-          <h2 className="section-title">Achievements and Success</h2>
-
+          <h2 className="section-title">Manufacturing Technology Expertise. Built on Experience</h2>
           <div className="about-grid">
             <div className="about-text">
               <h3>About Us</h3>
               <p>
-                Athena Technology Solutions provides advanced MES solutions
-                tailored for industries such as Medical devices, Semiconductors,
-                Discrete manufacturing, and Electronics manufacturing.
+                Since 2011, Athena Technology Solutions has helped manufacturers address complex technology and operational challenges through practical manufacturing expertise and enterprise technology solutions.
+                We work at the intersection of manufacturing operations and enterprise technology, helping organizations connect engineering, production, quality and business systems.
               </p>
               <p>
-                Athena is an Industry 4.0 Enterprise Manufacturing Solutions
-                Provider, assisting companies and driving their Industry 4.0
-                roadmap centered on Digital Transformation.
-              </p>
-              <p>
-                Our practice includes a full suite of Professional Services
-                implementing PLM, MES, ERP, CMMS, and Smart Factory Analytics.
+                Our experience spans MES, PLM, ERP and Smart Factory technologies, supporting manufacturers as they modernize operations, improve visibility and build scalable digital foundations.
+                With our global presence and dedicated Centers of Excellence, we bring together industry knowledge, technology capabilities and delivery experience to support manufacturing transformation from concept through execution.
               </p>
             </div>
 

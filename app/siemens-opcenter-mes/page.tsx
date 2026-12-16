@@ -443,12 +443,12 @@ export default function SiemensOpcenter() {
           <div className="soc-expertise__timeline">
             <Image
               src="/assets/images/Seimens-Roadmap.webp"
-              alt="Opcenter Timeline"
-              width={900}
-              height={500}
-              sizes="(max-width: 768px) 100vw, 900px"
+              alt="Athena’s Trailblazing Journey with Siemens"
+              width={1024}
+              height={540}
+              sizes="(max-width: 768px) 100vw, 1024px"
               className="w-full h-auto"
-              quality={80}
+              quality={90}
             />
           </div>
         </div>
@@ -503,16 +503,6 @@ export default function SiemensOpcenter() {
       />
       <section className="siemens-analytics">
         <div className="container">
-          <div className="analytics-diagram">
-            <Image
-              src="/assets/images/07-4.webp"
-              alt="Manufacturing Process Flow"
-              width={1200}
-              height={600}
-              priority
-            />
-          </div>
-
           <div className="analytics-content">
             <h2 className="analytics-title">Analytics</h2>
 
@@ -545,18 +535,6 @@ export default function SiemensOpcenter() {
               width={1400}
               height={700}
             />
-          </div>
-
-          <div className="analytics-block dmaic-section">
-            <div className="relative aspect-[12/5] w-full">
-              <Image
-                src="/assets/images/04-6.webp"
-                alt="DMAIC Process"
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
           </div>
         </div>
       </section>

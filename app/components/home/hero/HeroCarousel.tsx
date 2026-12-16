@@ -134,6 +134,7 @@ const slides: HeroSlide[] = [
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
     image: "/assets/images/athena-accelerators-poster.webp",
+    video: "/assets/videos/athena-accelerators.mp4",
     alt: "Purpose Built Manufacturing Accelerators",
   },
   {
@@ -464,7 +465,7 @@ export default function HeroCarousel() {
               })}
             </div>
 
-            {slides[activeSlide].id === "manufacturing-accelerators" && (
+            {/* {slides[activeSlide].id === "manufacturing-accelerators" && (
               <div className="flex flex-col gap-2.5 lg:ml-auto lg:w-full lg:max-w-[540px]">
                 {acceleratorHighlights.map((item) => {
                   const isGold = item.tone === "gold";
@@ -506,7 +507,7 @@ export default function HeroCarousel() {
                   );
                 })}
               </div>
-            )}
+            )} */}
           </div>
 
           {/* Sleek Divider + Unified Control Dock & Slide Progress Indicators */}
@@ -586,7 +587,7 @@ export default function HeroCarousel() {
 
         {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
         <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
-          <div className="">01
+          <div className="">
             {/* Subtle Dark Navy & Cyan Ambient Glows */}
       <div
               aria-hidden
