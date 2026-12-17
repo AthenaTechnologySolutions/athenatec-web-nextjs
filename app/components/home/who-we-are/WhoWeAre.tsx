@@ -366,7 +366,7 @@ export default function WhoWeAre() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <motion.div
-            className="mx-auto max-w-4xl text-center"
+            className="mx-auto w-full text-center"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -377,7 +377,7 @@ export default function WhoWeAre() {
             </p>
             {/* <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" /> */}
 
-            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#061e5c] sm:text-3xl lg:text-[2.35rem] lg:leading-tight">
+            <h2 className="mt-4 whitespace-nowrap text-[clamp(0.58rem,2.8vw,2.35rem)] font-extrabold leading-tight tracking-tight text-[#061e5c]">
               From Manufacturing Challenges to Measurable Outcomes
             </h2>
 
