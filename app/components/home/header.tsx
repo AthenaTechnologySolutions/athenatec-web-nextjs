@@ -64,7 +64,7 @@ export default function Header() {
       className={[
         "fixed top-0 z-50 w-full transition-all duration-300",
         isTransparent
-          ? "bg-gradient-to-b from-[#040a18]/80 via-[#040a18]/45 to-transparent border-b border-white/10"
+          ? "bg-gradient-to-b from-[#040a18]/80 via-[#040a18]/45 to-transparent"
           : scrolled
             ? "bg-white shadow-[0_2px_20px_rgba(28,69,132,0.10)] border-b border-gray-100"
             : "bg-white shadow-sm",

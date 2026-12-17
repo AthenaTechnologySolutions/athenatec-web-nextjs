@@ -134,8 +134,7 @@ export default function Services() {
         "Supported platforms include Oracle R12 EBS, Agile PLM, and Siemens MOM Camstar MES.",
         "Flexible pricing structures are available, tailored to meet customer needs and budgets.",
       ],
-      bgImage:
-        "/assets/images/businessman-using-laptop-while-showing-icon-cloud-files-technology-innovation-virtual-screen-concept-data-management-system-scaled-1.webp",
+      bgImage: "/assets/images/application-support-slider.webp",
       bgPosition: "left top",
     },
     {
@@ -150,8 +149,7 @@ export default function Services() {
         "Ensures a smooth, error free release process.",
         "Achieves faster, more cost-effective deployments.",
       ],
-      bgImage:
-        "/assets/images/sap-system-software-automation-concept-virtual-screen-data-center-scaled.webp",
+      bgImage: "/assets/images/automation-testing-slider.webp",
     },
     {
       title: "Defect & Ticket Tracking",
@@ -165,8 +163,7 @@ export default function Services() {
         "Manufacturers that implement a closed-loop system for tracking issues through RCA, along with corrective and preventative actions, become industry leaders.",
         "We provide timely notifications at critical threshold levels, ensuring issues are addressed before they impact users or business operations.",
       ],
-      bgImage:
-        "/assets/images/businessman-compliance-rules-law-regulation-policy-virtual-screen-documents-with-checkbox-lists-1920x1277.webp",
+      bgImage: "/assets/images/defect-tracking-slider.webp",
     },
     {
       title: "Remote Monitoring",
@@ -180,8 +177,7 @@ export default function Services() {
         "Athena offers flexible solutions for remote monitoring and remediation across Applications, Databases, Networks, OS, and Server Hardware.",
         "We provide timely notifications at critical threshold levels, ensuring issues are addressed before they impact users or business operations.",
       ],
-      bgImage:
-        "/assets/images/man-hard-hat-is-holding-tablet-front-blue-white-background-scaled.webp",
+      bgImage: "/assets/images/remote-monitoring-slider.webp",
     },
     {
       title: "Staff Augmentation",
@@ -195,7 +191,7 @@ export default function Services() {
         "Our Staff Augmentation Services cover a wide range of needs, including Enterprise Application Support, Software Development and Testing, and Infrastructure Support.",
         "We offer flexible pricing models based on Off-shore or Near-shore solutions to meet each customer’s specific requirements.",
       ],
-      bgImage: "/assets/images/careers.webp",
+      bgImage: "/assets/images/staff-augmentation-slider.webp",
     },
   ];
 

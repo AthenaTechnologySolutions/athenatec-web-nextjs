@@ -186,6 +186,7 @@ export default function EcoAccelerator() {
         buttonLink="#accelerator-portfolio"
         secondaryButtonText="Request a Demo"
         secondaryButtonLink="/athena-accelerator-get-a-demo"
+        contentClassName="pt-20 sm:pt-24 lg:pt-32"
       />
 
       <section className="why-athena">

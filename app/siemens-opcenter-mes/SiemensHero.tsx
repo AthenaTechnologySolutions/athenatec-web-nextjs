@@ -24,7 +24,7 @@ export default function SiemensHero() {
   };
 
   return (
-    <section className="relative flex min-h-[540px] w-full items-center overflow-hidden bg-[#000028] pt-[72px] sm:min-h-[600px] lg:min-h-[640px]">
+    <section className="relative flex min-h-[600px] w-full items-center overflow-hidden bg-[#000028] pt-[72px] sm:min-h-[680px] lg:min-h-[740px]">
       {/* Poster Image + Background Video */}
       <div className="absolute inset-0">
         <Image
