@@ -202,11 +202,11 @@ We will continue to work together with Athena to carry out continuous process im
 
             <div className="about-image">
               <Image
-                src="/assets/images/industry-4.0.webp"
-                alt="Team"
+                src="/assets/images/about-industry-4.0.png"
+                alt="Athenatec Manufacturing Technology Expertise, Industry 4.0 Implementation, MES PLM ERP Integration, Smart Factory Transformation"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="img"
+                className="object-contain"
               />
             </div>
           </div>

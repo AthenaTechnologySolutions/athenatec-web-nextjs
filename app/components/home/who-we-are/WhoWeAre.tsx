@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
+import { ChevronRight } from "lucide-react";
 import "./whoWeAre.scss";
 
 function AnimatedCounter({
@@ -43,48 +44,85 @@ function AnimatedCounter({
 }
 
 function VideoPlayer() {
-  const [isLoaded, setIsLoaded] = useState(false);
-
   return (
     <div className="wwa-video-wrap">
-      {isLoaded ? (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls
-          preload="none"
-          poster="/assets/images/video_banner.webp"
-          className="wwa-video"
-        >
-          <source src="/assets/videos/athena-what-we-do.mp4" type="video/mp4" />
-        </video>
-      ) : (
-        <button
-          type="button"
-          className="wwa-video-poster"
-          aria-label="Play Athena professional services video"
-          onClick={() => setIsLoaded(true)}
-        >
-          <Image
-            src="/assets/images/video_banner.webp"
-            alt="Athena application support video"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-            loading="lazy"
-            quality={75}
-          />
-          <span className="wwa-video-overlay" aria-hidden />
-          <span className="wwa-play-btn" aria-hidden>
-            <span className="wwa-play-icon" />
-          </span>
-        </button>
-      )}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="Athena professional and managed services"
+        className="wwa-video"
+      >
+        <source src="/assets/videos/what-we-do.mp4" type="video/mp4" />
+      </video>
     </div>
   );
 }
+
+const deliveryStages = [
+  {
+    step: "01",
+    title: "DISCOVERY",
+    icon: "/assets/logo/discover.svg",
+    items: [
+      "Business & technical requirements",
+      "Process assessment",
+      "Solution and platform evaluation",
+      "Scope definition",
+      "Project roadmap",
+    ],
+  },
+  {
+    step: "02",
+    title: "DESIGN",
+    icon: "/assets/logo/design.svg",
+    items: [
+      "Solution architecture",
+      "Functional specifications",
+      "Manufacturing workflow design",
+      "Integration design",
+      "Use cases",
+    ],
+  },
+  {
+    step: "03",
+    title: "DEVELOP",
+    icon: "/assets/logo/devlop.svg",
+    items: [
+      "Configuration & customization",
+      "Software development",
+      "Unit & system testing",
+      "Source code management",
+      "Release preparation",
+    ],
+  },
+  {
+    step: "04",
+    title: "IMPLEMENT",
+    icon: "/assets/logo/implement.svg",
+    items: [
+      "System integration",
+      "Integration testing",
+      "Conference Room Pilots (CRP)",
+      "User Acceptance Testing",
+      "Training & deployment",
+    ],
+  },
+  {
+    step: "05",
+    title: "SUPPORT & OPTIMIZE",
+    icon: "/assets/logo/technical-support.svg",
+    items: [
+      "Application support",
+      "User adoption",
+      "Performance monitoring",
+      "Continuous improvement",
+      "System optimization",
+    ],
+  },
+];
 
 export default function WhoWeAre() {
   return (
@@ -108,23 +146,36 @@ export default function WhoWeAre() {
             <span className="wwa-eyebrow">Who We Are</span>
 
             <h2 className="wwa-title">
-              Seamless Support from{" "}
-              <span className="wwa-title--accent">Prototyping</span> to Delivery
+              Your Partner in{" "}
+              <span className="wwa-title--accent">
+                Manufacturing Technology Transformation.
+              </span>
             </h2>
 
+            <p className="wwa-desc !mb-4">
+              Athena Technology Solutions brings together deep manufacturing
+              domain knowledge, enterprise technology expertise and proven
+              delivery experience to solve complex manufacturing challenges.
+            </p>
+
+            <p className="wwa-desc !mb-4">
+              From connecting engineering and enterprise systems to enabling
+              intelligent shop-floor operations, we help manufacturers build
+              integrated, scalable and future-ready operations.
+            </p>
+
             <p className="wwa-desc">
-              Athena specializes in the implementation of MES (Manufacturing
-              Execution Systems) and integration, seamlessly connecting with all
-              other enterprise systems and Equipment to optimize the entire
-              manufacturing process. From prototyping to delivery, our dedicated
-              teams work closely with clients to ensure smooth, efficient program
-              execution, enabling greater visibility and control at every stage.
+              Our teams combine specialized expertise across MES, PLM, ERP and
+              Smart Factory technologies with a practical understanding of
+              manufacturing processes. We work alongside our customers from
+              solution discovery and design through implementation, optimization
+              and ongoing support.
             </p>
 
             <Link href="/about" className="wwa-btn">
               <span>Meet our MES implementation experts</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Link>
           </motion.div>
@@ -143,12 +194,11 @@ export default function WhoWeAre() {
                 muted
                 loop
                 playsInline
-                preload="metadata"
-                poster="/assets/images/athenatec-seamless-poster.webp"
-                aria-label="Seamless Support from Prototyping to Delivery"
+                preload="auto"
+                aria-label="Athena Technology Solutions manufacturing transformation"
                 className="wwa-image aspect-[5/3]"
               >
-                <source src="/assets/videos/athenatec-seamless.mp4" type="video/mp4" />
+                <source src="/assets/videos/who-we-are.mp4" type="video/mp4" />
               </video>
               <div className="wwa-image-glow" aria-hidden />
             </div>
@@ -165,7 +215,9 @@ export default function WhoWeAre() {
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h3 className="partners-title">Our Siemens Alliance Partner</h3>
+            <h3 className="partners-title">
+              Powering Manufacturing with Siemens Opcenter
+            </h3>
           </motion.div>
 
           <motion.div
@@ -177,7 +229,7 @@ export default function WhoWeAre() {
           >
             <div className="partner-showcase__visual">
               <Image
-                src="/assets/images/partners.png"
+                src="/assets/images/siemens-alliance-partner.jpg"
                 alt="Siemens Digital Industries Software Alliance Partner"
                 width={640}
                 height={360}
@@ -197,24 +249,31 @@ export default function WhoWeAre() {
                   quality={85}
                 />
                 <div>
-                  <span className="partner-showcase__tag">Certified Partner</span>
-                  <h4>Siemens Alliance Partner</h4>
+                  <span className="partner-showcase__tag">
+                    SIEMENS ALLIANCE PARTNER
+                  </span>
+                  <h4>Deep Opcenter Expertise for Complex Manufacturing.</h4>
                 </div>
               </div>
 
+              <p className="partner-showcase__desc !mb-3">
+                As a Siemens Alliance Partner, Athena brings specialized
+                expertise in Siemens Opcenter MES to help manufacturers manage
+                complex production environments.
+              </p>
               <p className="partner-showcase__desc">
-                As a trusted Siemens Alliance Partner, Athena boasts an excellent team
-                specializing in the implementation and upgrade of Opcenter solutions, driving
-                innovation and operational efficiency across Semiconductor, Electronics, Medical
-                Devices, and Clean Energy.
+                From implementation and upgrades to system integration,
+                optimization and ongoing support, we help manufacturers
+                strengthen shop-floor execution, improve operational visibility
+                and build scalable manufacturing operations.
               </p>
 
-              <div className="partner-showcase__industries">
+              {/* <div className="partner-showcase__industries">
                 <span>Semiconductor</span>
                 <span>Electronics</span>
                 <span>Medical Devices</span>
                 <span>Clean Energy</span>
-              </div>
+              </div> */}
 
               <div className="partner-showcase__actions">
                 <Link href="/siemens-opcenter-mes" className="partner-btn">
@@ -288,6 +347,126 @@ export default function WhoWeAre() {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════
+          ATHENA PROFESSIONAL SERVICES
+      ═══════════════════════════════════════════════════ */}
+      <section
+        className="relative overflow-hidden bg-[linear-gradient(180deg,#f3f9ff_0%,#ffffff_55%,#ebf5ff_100%)] py-16 sm:py-20 lg:py-24"
+        id="athena-professional-services"
+      >
+        {/* Subtle ambient radial glow */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(56,189,248,0.12),transparent_60%)]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <motion.div
+            className="mx-auto max-w-4xl text-center"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#0b2a6f] sm:text-sm">
+              ATHENA PROFESSIONAL SERVICES
+            </p>
+            {/* <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#fbbf24]" /> */}
+
+            <h2 className="mt-4 text-2xl font-extrabold tracking-tight text-[#061e5c] sm:text-3xl lg:text-[2.35rem] lg:leading-tight">
+              From Manufacturing Challenges to Measurable Outcomes
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-[#334155] sm:text-base">
+              Our structured delivery approach takes manufacturing initiatives
+              from initial discovery through solution deployment and continuous
+              improvement.
+            </p>
+          </motion.div>
+
+          {/* 5-Stage Process Cards */}
+          <div className="relative mt-12 sm:mt-14">
+            {/* Horizontal connector line on desktop */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-[10%] right-[10%] top-[36px] hidden h-[2px] bg-[#dbeafe] xl:block"
+            />
+
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+              {deliveryStages.map((stage, idx) => (
+                  <motion.div
+                    key={stage.step}
+                    className="relative flex flex-col items-center"
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: idx * 0.08,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                  >
+                    {/* Connector arrow badge between cards on xl */}
+                    {idx < deliveryStages.length - 1 && (
+                      <div
+                        aria-hidden
+                        className="pointer-events-none absolute -right-5 top-[22px] z-20 hidden h-7 w-7 items-center justify-center rounded-full bg-[#17ACE4] text-white shadow-[0_4px_12px_rgba(23,172,228,0.35)] ring-2 ring-white xl:flex"
+                      >
+                        <ChevronRight size={16} strokeWidth={2.75} />
+                      </div>
+                    )}
+
+                    {/* Top Circular Icon */}
+                    <div className="relative z-10 -mb-9 flex h-[72px] w-[72px] items-center justify-center rounded-full shadow-[0_10px_24px_rgba(3,105,161,0.3)] ring-4 ring-white">
+                      <Image
+                        src={stage.icon}
+                        alt={stage.title}
+                        width={72}
+                        height={72}
+                        className="h-[72px] w-[72px] rounded-full object-contain"
+                      />
+                    </div>
+
+                    {/* Card Body */}
+                    <div className="flex h-full w-full flex-col rounded-2xl border border-[#dbeafe] bg-white/95 px-4 pb-6 pt-12 shadow-[0_12px_32px_rgba(15,45,107,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#93c5fd] hover:shadow-[0_18px_40px_rgba(15,45,107,0.12)]">
+                      {/* Slanted Gold Number + Navy Title Pill */}
+                      <div className="relative mb-4 flex h-[34px] items-stretch overflow-hidden rounded-full bg-gradient-to-r from-[#0a367c] to-[#062459] shadow-sm">
+                        <span className="relative z-10 flex shrink-0 items-center justify-center bg-gradient-to-br from-[#fbbf24] to-[#f59e0b] pl-3.5 pr-3 text-sm font-extrabold text-[#061e5c]">
+                          <span className="relative z-10">{stage.step}</span>
+                          <span
+                            aria-hidden
+                            className="absolute -right-2 inset-y-0 w-4 -skew-x-[16deg] bg-gradient-to-b from-[#fbbf24] to-[#f59e0b]"
+                          />
+                        </span>
+                        <span className="relative z-0 flex flex-1 items-center justify-center pl-4 pr-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-white">
+                          {stage.title}
+                        </span>
+                      </div>
+
+                      {/* Bullet Points */}
+                      <ul className="space-y-2.5 text-left">
+                        {stage.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 text-[13px] leading-snug text-[#1e293b]"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0a367c]"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

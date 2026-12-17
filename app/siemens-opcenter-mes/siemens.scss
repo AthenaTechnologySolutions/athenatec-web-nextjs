@@ -287,32 +287,32 @@
     }
   }
 
-  .analytics-content {
-    .analytics-title {
-      font-size: clamp(26px, 4.5vw, 52px);
-      font-weight: 800;
-      color: #15356e;
-      margin-bottom: clamp(24px, 3.5vw, 40px);
-      letter-spacing: 0.5px;
-      line-height: 1.15;
-    }
+  // .analytics-content {
+  //   .analytics-title {
+  //     font-size: clamp(26px, 4.5vw, 52px);
+  //     font-weight: 800;
+  //     color: #15356e;
+  //     margin-bottom: clamp(24px, 3.5vw, 40px);
+  //     letter-spacing: 0.5px;
+  //     line-height: 1.15;
+  //   }
 
-    p {
-      font-size: clamp(14px, 1.7vw, 18px);
-      line-height: 1.9;
-      color: #444;
-      margin-bottom: clamp(16px, 2vw, 24px);
-    }
-  }
+  //   p {
+  //     font-size: clamp(14px, 1.7vw, 18px);
+  //     line-height: 1.9;
+  //     color: #444;
+  //     margin-bottom: clamp(16px, 2vw, 24px);
+  //   }
+  // }
 }
-.analytics-title {
-  font-size: clamp(26px, 4.5vw, 52px);
-  font-weight: 800;
-  color: #15356e;
-  margin-bottom: clamp(24px, 3.5vw, 40px);
-  letter-spacing: 0.5px;
-  line-height: 1.15;
-}
+// .analytics-title {
+//   font-size: clamp(26px, 4.5vw, 52px);
+//   font-weight: 800;
+//   color: #15356e;
+//   margin-bottom: clamp(24px, 3.5vw, 40px);
+//   letter-spacing: 0.5px;
+//   line-height: 1.15;
+// }
 
 .clients-section {
   padding: clamp(40px, 6vw, 50px) 0;

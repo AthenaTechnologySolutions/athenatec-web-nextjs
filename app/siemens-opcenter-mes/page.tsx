@@ -501,7 +501,7 @@ export default function SiemensOpcenter() {
         title="Enterprise Systems Practice MES and Factory Systems"
         cards={practiceData}
       />
-      <section className="siemens-analytics">
+      {/* <section className="siemens-analytics">
         <div className="container">
           <div className="analytics-content">
             <h2 className="analytics-title">Analytics</h2>
@@ -537,7 +537,7 @@ export default function SiemensOpcenter() {
             />
           </div>
         </div>
-      </section>
+      </section> */}
       <section className="clients-section">
         <div className="container">
           <div className="clients-header">

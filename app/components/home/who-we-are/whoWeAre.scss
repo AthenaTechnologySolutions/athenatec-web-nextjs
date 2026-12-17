@@ -194,10 +194,11 @@
 
 .partner-showcase__visual {
   position: relative;
-  background: #ffffff;
-  padding: 1.5rem;
+  background: #021426;
+  padding: 0;
+  min-height: 280px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   border-right: 1px solid rgba(28, 69, 132, 0.08);
   overflow: hidden;
@@ -211,8 +212,8 @@
 .partner-showcase__image {
   width: 100%;
   height: 100%;
-  max-height: 320px;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -254,22 +255,22 @@
   margin: 0 0 1.4rem;
 }
 
-.partner-showcase__industries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
+// .partner-showcase__industries {
+//   display: flex;
+//   flex-wrap: wrap;
+//   gap: 0.5rem;
+//   margin-bottom: 1.75rem;
 
-  span {
-    padding: 0.34rem 0.8rem;
-    border-radius: 8px;
-    background: #f1f7fd;
-    border: 1px solid #d8e9f8;
-    color: #1c4584;
-    font-size: 0.78rem;
-    font-weight: 600;
-  }
-}
+//   span {
+//     padding: 0.34rem 0.8rem;
+//     border-radius: 8px;
+//     background: #f1f7fd;
+//     border: 1px solid #d8e9f8;
+//     color: #1c4584;
+//     font-size: 0.78rem;
+//     font-weight: 600;
+//   }
+// }
 
 .partner-showcase__actions {
   display: flex;
@@ -325,7 +326,7 @@
   }
 
   .what-title {
-    font-size: 2.7rem;
+    font-size: 2rem;
     font-weight: 600;
     line-height: 1.2;
     margin-bottom: 1.5rem;
@@ -466,7 +467,7 @@
   }
 
   .what-we-do .what-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .what-we-do .stats {

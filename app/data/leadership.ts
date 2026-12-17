@@ -150,7 +150,7 @@ export const leadershipProfiles: LeaderProfile[] = [
   {
     id: "ed-mathias",
     slug: "ed-mathias",
-    name: "ED Mathias",
+    name: "Ed Mathias",
     designation: "Advisor",
     shortBio:
       "Guides strategic initiatives with deep manufacturing operations, systems integration, and lean execution insight.",

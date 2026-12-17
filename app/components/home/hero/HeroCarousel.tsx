@@ -24,7 +24,7 @@ type HeroSlide = {
   titlePrefix: string;
   titleAccent: string;
   titleAccentTone?: "cyan" | "gold" | "siemens";
-  desc: string;
+  desc: string | string[];
   cta: string;
   link: string;
   secondaryCta: string;
@@ -69,44 +69,19 @@ const slides: HeroSlide[] = [
   {
     id: "digitizing-manufacturing",
     tabLabel: "Digital Enterprise",
-    titlePrefix: "Digitizing the Manufacturing",
-    titleAccent: "Enterprise Since 2011",
-    desc: "Leveraging deep expertise to enhance partnerships and drive long-term manufacturing success.",
+    titlePrefix: "Manufacturing Complexity.",
+    titleAccent: "Mastered",
+    desc: [
+      "Connecting manufacturing systems, people and processes to deliver better outcomes.",
+      "Athena Technology Solutions helps manufacturers modernize operations through deep MES expertise, enterprise system integration and purpose-built manufacturing solutions. From strategy and implementation to optimization and ongoing support, we help turn manufacturing challenges into connected, scalable operations.",
+    ],
     cta: "Discuss your manufacturing roadmap",
     link: "/contact",
     secondaryCta: "Explore MES Solutions",
     secondaryLink: "/solutions/mes",
     image: "/assets/images/DME.webp",
     video: "/assets/videos/digitizing-manufacturing.mp4",
-    alt: "Digitizing the Manufacturing Enterprise Since 2011",
-  },
-  {
-    id: "about-us",
-    tabLabel: "About Athena",
-    titlePrefix: "About",
-    titleAccent: "Us",
-    desc: "Athena is an Industry 4.0 Enterprise Manufacturing Solutions provider, assisting companies and driving their Industry 4.0 roadmap, centered on Digital Transformation.",
-    cta: "Meet our manufacturing experts",
-    link: "/about",
-    secondaryCta: "Contact Us",
-    secondaryLink: "/contact",
-    image: "/assets/images/aboutus.webp",
-    video: "/assets/videos/about-us-video.mp4",
-    alt: "About Athena Industry 4.0 Enterprise Manufacturing Solutions",
-  },
-  {
-    id: "mes-plm-erp",
-    tabLabel: "MES, PLM & ERP",
-    titlePrefix: "Expertise in",
-    titleAccent: "MES, PLM, ERP & More",
-    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
-    cta: "Explore MES consulting services",
-    link: "/solutions/mes",
-    secondaryCta: "Contact Us",
-    secondaryLink: "/contact",
-    image: "/assets/images/mlsandpls.webp",
-    video: "/assets/videos/erp-plm.mp4",
-    alt: "Expertise in MES, PLM, ERP & More",
+    alt: "Manufacturing Complexity. Mastered",
   },
   {
     id: "siemens-alliance",
@@ -128,7 +103,7 @@ const slides: HeroSlide[] = [
     tabLabel: "Accelerators",
     titlePrefix: "Purpose Built",
     titleAccent: "Manufacturing Accelerators",
-    desc: "Extend your MES beyond standard functionality with purpose-built accelerators that improve engineering change management, Shopfloor productivity, quality validation, and operational efficiency—without replacing your existing MES.",
+    desc: "From Engineering Change to Production. Accelerate manufacturing execution through connected master data, MES workflows and intelligent automation.",
     cta: "Explore Our Accelerators",
     link: "/accelerators",
     secondaryCta: "Contact Us",
@@ -143,7 +118,7 @@ const slides: HeroSlide[] = [
     titlePrefix: "Athena Unveils",
     titleAccent: "Faborchestrator",
     titleAccentTone: "gold",
-    desc: "The manufacturing industry's first Agentic AI Foundry designed to eliminate operational inefficiencies and unlock unprecedented productivity. Stop chasing data across disconnected systems and start commanding your factory with intelligent AI agents that work alongside your team.",
+    desc: "Intelligent Manufacturing. Built for What's Next. Combine manufacturing expertise, digital systems and AI-driven innovation to advance factory operations.",
     cta: "FabOrchestrator AI",
     link: "/faborchestrator",
     secondaryCta: "Contact Us",
@@ -152,6 +127,34 @@ const slides: HeroSlide[] = [
     video: "/assets/videos/faborchestrator-ai.mp4",
     alt: "Athena Unveils FabOrchestrator Agentic AI Foundry",
   },
+  {
+    id: "mes-plm-erp",
+    tabLabel: "MES, PLM & ERP",
+    titlePrefix: "Expertise in",
+    titleAccent: "MES, PLM, ERP & More",
+    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
+    cta: "Explore MES consulting services",
+    link: "/solutions/mes",
+    secondaryCta: "Contact Us",
+    secondaryLink: "/contact",
+    image: "/assets/images/mlsandpls.webp",
+    video: "/assets/videos/erp-plm.mp4",
+    alt: "Expertise in MES, PLM, ERP & More",
+  },
+  // {
+  //   id: "about-us",
+  //   tabLabel: "About Athena",
+  //   titlePrefix: "About",
+  //   titleAccent: "Us",
+  //   desc: "Athena is an Industry 4.0 Enterprise Manufacturing Solutions provider, assisting companies and driving their Industry 4.0 roadmap, centered on Digital Transformation.",
+  //   cta: "Meet our manufacturing experts",
+  //   link: "/about",
+  //   secondaryCta: "Contact Us",
+  //   secondaryLink: "/contact",
+  //   image: "/assets/images/aboutus.webp",
+  //   video: "/assets/videos/about-us-video.mp4",
+  //   alt: "About Athena Industry 4.0 Enterprise Manufacturing Solutions",
+  // },
 ];
 
 type MetricItem = {
@@ -426,9 +429,13 @@ export default function HeroCarousel() {
                       )}
                     </HeadingTag>
 
-                    <p className="max-w-lg text-sm leading-relaxed text-slate-100 drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
-                      {slide.desc}
-                    </p>
+                    <div className="max-w-lg space-y-2 text-sm leading-relaxed text-slate-100 drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
+                      {(Array.isArray(slide.desc) ? slide.desc : [slide.desc]).map(
+                        (paragraph, pIdx) => (
+                          <p key={pIdx}>{paragraph}</p>
+                        ),
+                      )}
+                    </div>
 
                     <div className="flex flex-wrap items-center gap-3 pt-1">
                       <Link
