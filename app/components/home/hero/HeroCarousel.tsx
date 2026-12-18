@@ -492,23 +492,39 @@ export default function HeroCarousel() {
           </div> */}
         </div>
 
-        {/* Bottom Unified Brand Stats Bar (Fits cleanly within first viewport) */}
+        {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
         <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
-          <div className="overflow-hidden rounded-2xl border border-white/70 bg-white/95 shadow-[0_20px_50px_rgba(7,28,60,0.4)] backdrop-blur-md">
-            {/* Top Brand Accent Header Strip */}
-            <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[linear-gradient(90deg,#1c4584_0%,#143568_60%,#0f2952_100%)] px-4 py-2 sm:px-6">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white sm:text-xs">
-                  A Decade of Delivering Manufacturing Excellence
-                </h2>
-              </div>
-            </div>
+          <div className="">
+            {/* Subtle Dark Navy & Cyan Ambient Glows */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#17ace4]/12 blur-3xl"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+            />
 
-            {/* 4-Column Segmented Metrics */}
-            <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-              {statItems.map((item) => (
-                <MetricCard key={item.title} item={item} />
-              ))}
+            <div className="relative z-10">
+              <div className="mb-3 flex items-center justify-center gap-3">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-cyan-400/45" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#061530]/75 px-3.5 py-1 shadow-[0_0_20px_rgba(6,182,212,0.12),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
+                  <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
+                    A Decade of Delivering Manufacturing Excellence
+                  </h2>
+                </div>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/15 to-cyan-400/45" />
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
+                {statItems.map((item) => (
+                  <MetricCard key={item.title} item={item} />
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -557,32 +573,78 @@ function MetricCard({ item }: { item: MetricItem }) {
     return () => observer.disconnect();
   }, [hasAnimated, isNumeric, value]);
 
+  const cardClipPath =
+    "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)";
+  const iconClipPath =
+    "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)";
+
   return (
     <div
       ref={ref}
-      className="group relative flex items-center gap-3.5 px-4 py-3.5 transition-colors duration-200 hover:bg-[#f2f9fe] sm:px-5 sm:py-4"
+      className="group relative transition-transform duration-300 hover:-translate-y-1 drop-shadow-[0_10px_24px_rgba(2,8,23,0.45)] hover:drop-shadow-[0_14px_30px_rgba(6,182,212,0.28)]"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8f5fc] text-[#1c4584] ring-1 ring-[#17ace4]/25 transition-all duration-200 group-hover:bg-[#1c4584] group-hover:text-white group-hover:ring-[#1c4584]">
-        <Icon size={21} strokeWidth={2} />
-      </div>
+      {/* Outer chamfered geometric border */}
+      <div
+        style={{ clipPath: cardClipPath }}
+        className="h-full bg-gradient-to-br from-cyan-400/50 via-white/20 to-cyan-400/35 p-[1px] transition-all duration-300 group-hover:from-cyan-300/90 group-hover:via-cyan-400/45 group-hover:to-cyan-300/80"
+      >
+        {/* Inner glass card (opaque enough so video text doesn't bleed through) */}
+        <div
+          style={{ clipPath: cardClipPath }}
+          className="relative flex h-full items-center overflow-hidden bg-[#061836]/88 p-3.5 backdrop-blur-xl transition-colors duration-300 group-hover:bg-[#081b3d]/95 sm:p-4"
+        >
+          {/* Glass sheen overlay */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.09] via-transparent to-cyan-500/[0.06] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+          />
+          {/* Top cyan highlight bar */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/85 to-transparent opacity-70 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-opacity duration-300 group-hover:opacity-100"
+          />
+          <div className="relative z-10 flex items-center gap-3.5">
+            {/* Geometric chamfered icon badge */}
+            <div
+              style={{ clipPath: iconClipPath }}
+              className="shrink-0 bg-gradient-to-br from-cyan-300/70 via-cyan-400/35 to-cyan-500/60 p-[1px] shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 group-hover:from-cyan-200 group-hover:to-cyan-400 group-hover:shadow-[0_0_26px_rgba(34,211,238,0.6)]"
+            >
+              <div
+                style={{ clipPath: iconClipPath }}
+                className="flex h-12 w-12 items-center justify-center bg-[#071c3b]/90 text-cyan-300 transition-colors duration-300 group-hover:bg-cyan-400/20 group-hover:text-cyan-200 sm:h-[52px] sm:w-[52px]"
+              >
+                <Icon
+                  size={24}
+                  strokeWidth={2}
+                  className="drop-shadow-[0_0_10px_rgba(34,211,238,0.75)]"
+                />
+              </div>
+            </div>
 
-      <div className="min-w-0">
-        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284c7] sm:text-[11px]">
-          {title}
-        </p>
-        <p className="mt-0.5 text-xl font-extrabold tracking-tight text-[#1c4584] tabular-nums sm:text-2xl">
-          {isNumeric ? (
-            <>
-              {count}
-              {suffix && <span className="text-[#17ace4]">{suffix}</span>}
-            </>
-          ) : (
-            value
-          )}
-        </p>
-        <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-600 sm:text-xs">
-          {subtitle}
-        </p>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px] drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+                {title}
+              </p>
+              <p className="mt-0.5 text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
+                {isNumeric ? (
+                  <>
+                    {count}
+                    {suffix && (
+                      <span className="text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
+                        {suffix}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  value
+                )}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-300/90 sm:text-xs">
+                {subtitle}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
