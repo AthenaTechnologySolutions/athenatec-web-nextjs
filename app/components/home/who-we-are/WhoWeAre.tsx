@@ -363,7 +363,7 @@ export default function WhoWeAre() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_15%,rgba(56,189,248,0.12),transparent_60%)]"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 xl:px-8">
           {/* Header */}
           <motion.div
             className="mx-auto w-full text-center"
@@ -388,15 +388,13 @@ export default function WhoWeAre() {
             </p>
           </motion.div>
 
-          {/* 5-Stage Process Cards */}
           <div className="relative mt-12 sm:mt-14">
-            {/* Horizontal connector line on desktop */}
             <div
               aria-hidden
-              className="pointer-events-none absolute left-[10%] right-[10%] top-[36px] hidden h-[2px] bg-[#dbeafe] xl:block"
+              className="pointer-events-none absolute left-[10%] right-[10%] top-[36px] hidden h-[2px] bg-[#dbeafe] lg:block"
             />
 
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-4">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-3 xl:gap-4">
               {deliveryStages.map((stage, idx) => (
                   <motion.div
                     key={stage.step}
@@ -410,11 +408,11 @@ export default function WhoWeAre() {
                       ease: [0.16, 1, 0.3, 1],
                     }}
                   >
-                    {/* Connector arrow badge between cards on xl */}
+                    {/* Connector arrow badge between cards on laptop & desktop */}
                     {idx < deliveryStages.length - 1 && (
                       <div
                         aria-hidden
-                        className="pointer-events-none absolute -right-5 top-[22px] z-20 hidden h-7 w-7 items-center justify-center rounded-full bg-[#17ACE4] text-white shadow-[0_4px_12px_rgba(23,172,228,0.35)] ring-2 ring-white xl:flex"
+                        className="pointer-events-none absolute -right-5 top-[22px] z-20 hidden h-7 w-7 items-center justify-center rounded-full bg-[#17ACE4] text-white shadow-[0_4px_12px_rgba(23,172,228,0.35)] ring-2 ring-white lg:flex"
                       >
                         <ChevronRight size={16} strokeWidth={2.75} />
                       </div>
@@ -432,17 +430,17 @@ export default function WhoWeAre() {
                     </div>
 
                     {/* Card Body */}
-                    <div className="flex h-full w-full flex-col rounded-2xl border border-[#dbeafe] bg-white/95 px-4 pb-6 pt-12 shadow-[0_12px_32px_rgba(15,45,107,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#93c5fd] hover:shadow-[0_18px_40px_rgba(15,45,107,0.12)]">
+                    <div className="flex h-full w-full flex-col rounded-2xl border border-[#dbeafe] bg-white/95 px-4 pb-6 pt-12 shadow-[0_12px_32px_rgba(15,45,107,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#93c5fd] hover:shadow-[0_18px_40px_rgba(15,45,107,0.12)] lg:px-3 xl:px-4">
                       {/* Slanted Gold Number + Navy Title Pill */}
                       <div className="relative mb-4 flex h-[34px] items-stretch overflow-hidden rounded-full bg-gradient-to-r from-[#0a367c] to-[#062459] shadow-sm">
-                        <span className="relative z-10 flex shrink-0 items-center justify-center bg-gradient-to-br from-[#fbbf24] to-[#f59e0b] pl-3.5 pr-3 text-sm font-extrabold text-[#061e5c]">
+                        <span className="relative z-10 flex shrink-0 items-center justify-center bg-gradient-to-br from-[#fbbf24] to-[#f59e0b] pl-3.5 pr-3 text-sm font-extrabold text-[#061e5c] lg:pl-2.5 lg:pr-2 lg:text-xs xl:pl-3.5 xl:pr-3 xl:text-sm">
                           <span className="relative z-10">{stage.step}</span>
                           <span
                             aria-hidden
                             className="absolute -right-2 inset-y-0 w-4 -skew-x-[16deg] bg-gradient-to-b from-[#fbbf24] to-[#f59e0b]"
                           />
                         </span>
-                        <span className="relative z-0 flex flex-1 items-center justify-center pl-4 pr-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-white">
+                        <span className="relative z-0 flex flex-1 items-center justify-center pl-4 pr-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-white lg:pl-3 lg:pr-1.5 lg:text-[9.5px] lg:tracking-wide xl:pl-4 xl:pr-2.5 xl:text-[11px] xl:tracking-wider">
                           {stage.title}
                         </span>
                       </div>
@@ -452,7 +450,7 @@ export default function WhoWeAre() {
                         {stage.items.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 text-[13px] leading-snug text-[#1e293b]"
+                            className="flex items-start gap-2.5 text-[13px] leading-snug text-[#1e293b] lg:gap-2 lg:text-[12px] xl:gap-2.5 xl:text-[13px]"
                           >
                             <span
                               aria-hidden
