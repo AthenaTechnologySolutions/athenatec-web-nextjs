@@ -46,12 +46,12 @@
 
   // ── Section header ─────────────────────────────────────────────────────────
   .section-header {
-    max-width: 680px;
+    max-width: 1100px;
     margin: 0 auto clamp(48px, 7vw, 80px);
     text-align: center;
 
     h2 {
-      font-size: clamp(32px, 5vw, 52px);
+      font-size: clamp(28px, 4vw, 46px);
       font-weight: 400;
       line-height: 1.15;
       color: var(--text-primary);

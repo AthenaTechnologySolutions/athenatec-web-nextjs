@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { internalHref } from "@/lib/seo";
 
 type Props = {
@@ -10,24 +10,6 @@ type Props = {
   transparent?: boolean;
   onNavigate?: () => void;
 };
-
-
-const partnerLinks = [
-  { label: "Siemens Opcenter", href: "/siemens-opcenter-mes" },
-  // Eyelit route is disabled for now; keep this entry commented for future reuse.
-  // { label: "Eyelit", href: "/eyelit" },
-  // {
-  //   label: "Twinzo",
-  //   href: "/blog/authorised-reseller-partnership-with-twinzo",
-  // },
-];
-
-const mesSolutionLinks = [
-  // { label: "MES Implementation Services", href: "/mes-implementation-services" },
-  { label: "Siemens Opcenter MES Implementation", href: "/siemens-opcenter-mes" },
-  // { label: "Eyelit MES", href: "/eyelit" },
-  // { label: "Twinzo Digital Twin", href: "/twinzo" },
-];
 
 const otherSolutionLinks = [
   { label: "Oracle On-Prem +", href: "/solutions/oracle-on-prem" },
@@ -56,7 +38,6 @@ export default function HeaderMenu({
   const isMobile = variant === "mobile";
 
   const [open, setOpen] = useState<string | null>(null);
-  const [openMES, setOpenMES] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openMenu = (menu: string) => {
@@ -66,7 +47,6 @@ export default function HeaderMenu({
   const scheduleClose = () => {
     closeTimer.current = setTimeout(() => {
       setOpen(null);
-      setOpenMES(false);
     }, 160);
   };
   const cancelClose = () => {
@@ -81,40 +61,13 @@ export default function HeaderMenu({
     return (
       <div className="flex flex-col w-full">
         <MobileAccordion
-          label="Partners"
-          isOpen={open === "partners"}
-          onToggle={() => toggle("partners")}
-        >
-          {partnerLinks.map((l) => (
-            <MobileSubLink key={l.href} href={l.href} onClick={onNavigate}>
-              {l.label}
-            </MobileSubLink>
-          ))}
-        </MobileAccordion>
-
-        <MobileAccordion
           label="Solutions & Services"
           isOpen={open === "solutions"}
           onToggle={() => toggle("solutions")}
         >
-          <MobileAccordion
-            label="MES Solutions"
-            href="/solutions/mes"
-            isOpen={openMES}
-            onToggle={() => setOpenMES((v) => !v)}
-            nested
-          >
-            {mesSolutionLinks.map((l) => (
-              <MobileSubLink
-                key={l.href}
-                href={l.href}
-                onClick={onNavigate}
-                deep
-              >
-                {l.label}
-              </MobileSubLink>
-            ))}
-          </MobileAccordion>
+          <MobileSubLink href="/siemens-opcenter-mes" onClick={onNavigate}>
+            Siemens Opcenter MES Implementation
+          </MobileSubLink>
 
           {otherSolutionLinks.map((l) => (
             <MobileSubLink key={l.href} href={l.href} onClick={onNavigate}>
@@ -149,24 +102,6 @@ export default function HeaderMenu({
   return (
     <>
       <DesktopDropdownWrapper
-        label="Partners"
-        compactLabel="Partners"
-        transparent={transparent}
-        isOpen={open === "partners"}
-        onEnter={() => openMenu("partners")}
-        onLeave={scheduleClose}
-      >
-        <DropdownPanel onMouseEnter={cancelClose} onMouseLeave={scheduleClose}>
-          {partnerLinks.map((l) => (
-            <Link key={l.href} href={internalHref(l.href)} className={itemCls}>
-              {/* <span className="h-1.5 w-1.5 rounded-full bg-[#17ace4] opacity-0 group-hover:opacity-100 transition-opacity" /> */}
-              {l.label}
-            </Link>
-          ))}
-        </DropdownPanel>
-      </DesktopDropdownWrapper>
-
-      <DesktopDropdownWrapper
         label="Solutions & Services"
         compactLabel="Solutions"
         transparent={transparent}
@@ -179,42 +114,9 @@ export default function HeaderMenu({
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}
         >
-          <div
-            className="relative"
-            onMouseEnter={() => setOpenMES(true)}
-            onMouseLeave={() => setOpenMES(false)}
-          >
-            <Link
-              href={internalHref("/solutions/mes")}
-              className={`${itemCls} justify-between`}
-            >
-              <span className="flex items-center gap-2">
-                {/* <span className="h-1.5 w-1.5 rounded-full bg-[#17ace4] opacity-0 group-hover:opacity-100 transition-opacity" /> */}
-                MES Solutions
-              </span>
-              <ChevronRight
-                size={13}
-                className={`text-gray-400 transition-transform duration-200 ${
-                  openMES ? "rotate-90" : ""
-                }`}
-              />
-            </Link>
-
-            {openMES && (
-              <div
-                className="absolute left-full top-0 z-10 w-56 rounded-xl bg-white
-                            shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100
-                            p-2 animate-fadeIn"
-              >
-                {mesSolutionLinks.map((l) => (
-                  <Link key={l.href} href={internalHref(l.href)} className={itemCls}>
-                    {/* <span className="h-1.5 w-1.5 rounded-full bg-[#17ace4] opacity-0 group-hover:opacity-100 transition-opacity" /> */}
-                    {l.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          <Link href={internalHref("/siemens-opcenter-mes")} className={itemCls}>
+            Siemens Opcenter MES Implementation
+          </Link>
 
           <div className="my-1.5 h-px bg-gray-100 mx-2" />
 

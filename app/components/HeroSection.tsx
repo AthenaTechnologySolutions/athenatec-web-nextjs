@@ -106,7 +106,7 @@ export default function HeroSection({
         <div
           className={`space-y-5 ${
             isLeft
-              ? "max-w-xl lg:max-w-[580px]"
+              ? "max-w-xl lg:max-w-[620px]"
               : "max-w-3xl"
           }`}
         >

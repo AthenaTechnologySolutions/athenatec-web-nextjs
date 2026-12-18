@@ -494,3 +494,90 @@
     padding: 20px 16px;
   }
 }
+
+/* ── Opcenter Lifecycle Chevron Cards ──────────────────────────────────────── */
+.soc-chevron-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.soc-chevron-wrap {
+  position: relative;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+
+  @media (min-width: 1024px) {
+    &--next {
+      margin-left: -12px;
+    }
+  }
+}
+
+.soc-chevron-accent {
+  display: none;
+
+  @media (min-width: 1024px) {
+    display: block;
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    right: -6px;
+    left: 6px;
+    background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+    opacity: 0.9;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  }
+}
+
+.soc-chevron-wrap--next .soc-chevron-accent {
+  @media (min-width: 1024px) {
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+  }
+}
+
+.soc-chevron-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(242, 248, 255, 0.95) 100%);
+  padding: 24px 20px;
+  box-shadow: 0 12px 30px rgba(12, 35, 75, 0.08);
+  backdrop-filter: blur(8px);
+
+  @media (min-width: 1024px) {
+    border: none;
+    border-radius: 0;
+    padding: 24px 26px 24px 20px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%);
+  }
+}
+
+.soc-chevron-wrap--first .soc-chevron-card {
+  @media (min-width: 1024px) {
+    border-radius: 14px 0 0 14px;
+  }
+}
+
+.soc-chevron-wrap--next .soc-chevron-card {
+  @media (min-width: 1024px) {
+    padding-left: 34px;
+    padding-right: 26px;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%);
+  }
+}

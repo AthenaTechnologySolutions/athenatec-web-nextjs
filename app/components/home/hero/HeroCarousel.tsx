@@ -16,8 +16,6 @@ import {
   UsersRound,
 } from "lucide-react";
 
-const SLIDE_INTERVAL_MS = 15000;
-
 type HeroSlide = {
   id: string;
   tabLabel: string;
@@ -29,9 +27,8 @@ type HeroSlide = {
   link: string;
   secondaryCta: string;
   secondaryLink: string;
-  image: string;
-  video?: string;
-  alt: string;
+  startTime: number;
+  endTime: number;
 };
 
 const acceleratorHighlights = [
@@ -65,6 +62,9 @@ const acceleratorHighlights = [
   },
 ];
 
+const HERO_VIDEO_SRC = "/assets/videos/all-in-one.mp4";
+const HERO_POSTER_SRC = "/assets/images/DME.webp";
+
 const slides: HeroSlide[] = [
   {
     id: "digitizing-manufacturing",
@@ -73,15 +73,13 @@ const slides: HeroSlide[] = [
     titleAccent: "Mastered",
     desc: [
       "Connecting manufacturing systems, people and processes to deliver better outcomes.",
-      "Athena Technology Solutions helps manufacturers modernize operations through deep MES expertise, enterprise system integration and purpose-built manufacturing solutions. From strategy and implementation to optimization and ongoing support, we help turn manufacturing challenges into connected, scalable operations.",
     ],
     cta: "Discuss your manufacturing roadmap",
     link: "/contact",
     secondaryCta: "Explore MES Solutions",
     secondaryLink: "/solutions/mes",
-    image: "/assets/images/DME.webp",
-    video: "/assets/videos/digitizing-manufacturing.mp4",
-    alt: "Manufacturing Complexity. Mastered",
+    startTime: 0,
+    endTime: 13.5,
   },
   {
     id: "siemens-alliance",
@@ -94,9 +92,8 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/siemens-alliance-slider-poster.webp",
-    video: "/assets/videos/siemens-alliance-hero.mp4",
-    alt: "Siemens Alliance Partner Opcenter MES",
+    startTime: 13.5,
+    endTime: 27,
   },
   {
     id: "manufacturing-accelerators",
@@ -108,9 +105,21 @@ const slides: HeroSlide[] = [
     link: "/accelerators",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/athena-accelerators-poster.webp",
-    video: "/assets/videos/athena-accelerators.mp4",
-    alt: "Purpose Built Manufacturing Accelerators",
+    startTime: 27,
+    endTime: 42,
+  },
+  {
+    id: "mes-plm-erp",
+    tabLabel: "MES, PLM & ERP",
+    titlePrefix: "Expertise in",
+    titleAccent: "MES, PLM, ERP & More",
+    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
+    cta: "Explore MES consulting services",
+    link: "/solutions/mes",
+    secondaryCta: "Contact Us",
+    secondaryLink: "/contact",
+    startTime: 42,
+    endTime: 49.5,
   },
   {
     id: "faborchestrator",
@@ -123,38 +132,9 @@ const slides: HeroSlide[] = [
     link: "/faborchestrator",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    image: "/assets/images/Faborchestratorai-banner.webp",
-    video: "/assets/videos/faborchestrator-ai.mp4",
-    alt: "Athena Unveils FabOrchestrator Agentic AI Foundry",
+    startTime: 49.5,
+    endTime: 69,
   },
-  {
-    id: "mes-plm-erp",
-    tabLabel: "MES, PLM & ERP",
-    titlePrefix: "Expertise in",
-    titleAccent: "MES, PLM, ERP & More",
-    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
-    cta: "Explore MES consulting services",
-    link: "/solutions/mes",
-    secondaryCta: "Contact Us",
-    secondaryLink: "/contact",
-    image: "/assets/images/mlsandpls.webp",
-    video: "/assets/videos/erp-plm.mp4",
-    alt: "Expertise in MES, PLM, ERP & More",
-  },
-  // {
-  //   id: "about-us",
-  //   tabLabel: "About Athena",
-  //   titlePrefix: "About",
-  //   titleAccent: "Us",
-  //   desc: "Athena is an Industry 4.0 Enterprise Manufacturing Solutions provider, assisting companies and driving their Industry 4.0 roadmap, centered on Digital Transformation.",
-  //   cta: "Meet our manufacturing experts",
-  //   link: "/about",
-  //   secondaryCta: "Contact Us",
-  //   secondaryLink: "/contact",
-  //   image: "/assets/images/aboutus.webp",
-  //   video: "/assets/videos/about-us-video.mp4",
-  //   alt: "About Athena Industry 4.0 Enterprise Manufacturing Solutions",
-  // },
 ];
 
 type MetricItem = {
@@ -190,7 +170,7 @@ const statItems: MetricItem[] = [
   {
     title: "Delivery Centers",
     value: "India",
-    subtitle: "Bangalore, Hyderabad, Chennai & Trichy",
+    subtitle: "Bangalore, Hyderabad, Chennai, Trichy & Portugal",
     icon: MapPin,
   },
 ];
@@ -198,10 +178,8 @@ const statItems: MetricItem[] = [
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [renderDeferredMedia, setRenderDeferredMedia] = useState(false);
 
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const prevSlideRef = useRef<number>(0);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const isSwiping = useRef(false);
@@ -212,65 +190,46 @@ export default function HeroCarousel() {
     (newIndex: number) => {
       const normalized = ((newIndex % total) + total) % total;
       setActiveSlide(normalized);
+      const vid = videoRef.current;
+      if (vid) {
+        vid.currentTime = slides[normalized].startTime;
+        if (isPlaying) {
+          vid.play().catch(() => {});
+        }
+      }
     },
-    [total],
+    [total, isPlaying],
   );
 
   const prev = useCallback(() => goToSlide(activeSlide - 1), [activeSlide, goToSlide]);
   const next = useCallback(() => goToSlide(activeSlide + 1), [activeSlide, goToSlide]);
 
-  // Defer mounting off-screen slide media until browser is idle for optimal LCP
+  // Sync play/pause state with the single background video
   useEffect(() => {
-    const scheduleDeferred = () => {
-      const requestIdle =
-        window.requestIdleCallback ?? ((cb) => window.setTimeout(cb, 1));
-      const cancelIdle =
-        window.cancelIdleCallback ?? ((id) => window.clearTimeout(id));
-      const id = requestIdle(() => setRenderDeferredMedia(true));
-      return () => cancelIdle(id);
-    };
-
-    if (document.readyState === "complete") {
-      return scheduleDeferred();
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (isPlaying) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
     }
+  }, [isPlaying]);
 
-    let cleanup: void | (() => void);
-    const onLoad = () => {
-      cleanup = scheduleDeferred();
-    };
-    window.addEventListener("load", onLoad, { once: true });
-    return () => {
-      window.removeEventListener("load", onLoad);
-      cleanup?.();
-    };
-  }, []);
-
-  // Sync background video playback across every slide
-  useEffect(() => {
-    const slideChanged = prevSlideRef.current !== activeSlide;
-    prevSlideRef.current = activeSlide;
-
-    videoRefs.current.forEach((vid, idx) => {
-      if (!vid) return;
-      if (idx === activeSlide && isPlaying) {
-        if (slideChanged) {
-          vid.currentTime = 0;
-        }
-        vid.play().catch(() => {});
-      } else {
-        vid.pause();
-      }
-    });
-  }, [activeSlide, isPlaying, renderDeferredMedia]);
-
-  // Auto-advance slides every SLIDE_INTERVAL_MS unless paused by the user
-  useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % total);
-    }, SLIDE_INTERVAL_MS);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, activeSlide, total]);
+  // Advance slide automatically based on the all-in-one video timestamp
+  const handleTimeUpdate = useCallback(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    const t = vid.currentTime;
+    const matchedIdx = slides.findIndex(
+      (s, idx) =>
+        idx === slides.length - 1
+          ? t >= s.startTime
+          : t >= s.startTime && t < s.endTime,
+    );
+    if (matchedIdx !== -1 && matchedIdx !== activeSlide) {
+      setActiveSlide(matchedIdx);
+    }
+  }, [activeSlide]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -313,72 +272,55 @@ export default function HeroCarousel() {
       onKeyDown={handleKeyDown}
       style={{ touchAction: "pan-y" }}
     >
-      {/* Background Video + Poster Image Layer for EVERY Slide */}
-      {slides.map((slide, idx) => {
-        const isActive = activeSlide === idx;
-        const shouldRender = idx === 0 || isActive || renderDeferredMedia;
-        if (!shouldRender) return null;
+      {/* Single Continuous All-in-One Background Video + Poster */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={HERO_POSTER_SRC}
+          alt="Athenatec Manufacturing Solutions"
+          fill
+          priority
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          quality={90}
+          className="object-cover object-center opacity-100"
+        />
 
-        return (
-          <div
-            key={slide.id}
-            aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-              isActive ? "z-0 opacity-100" : "pointer-events-none z-0 opacity-0"
-            }`}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              loading={idx === 0 ? "eager" : "lazy"}
-              fetchPriority={idx === 0 ? "high" : "low"}
-              sizes="100vw"
-              quality={90}
-              className="object-cover object-center opacity-100"
-            />
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={HERO_POSTER_SRC}
+          onTimeUpdate={handleTimeUpdate}
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu"
+        >
+          <source src={HERO_VIDEO_SRC} type="video/mp4" />
+        </video>
 
-            {slide.video && (
-              <video
-                ref={(el) => {
-                  videoRefs.current[idx] = el;
-                }}
-                autoPlay={idx === 0}
-                muted
-                loop
-                playsInline
-                preload={idx === 0 ? "auto" : "metadata"}
-                poster={slide.image}
-                className="absolute inset-0 h-full w-full object-cover object-center opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu"
-              >
-                <source src={slide.video} type="video/mp4" />
-              </video>
-            )}
-
-            <div
-              aria-hidden
-              className={`absolute inset-0 ${
-                slide.id === "siemens-alliance"
-                  ? "bg-[linear-gradient(90deg,rgba(0,0,40,0.68)_0%,rgba(0,0,40,0.40)_38%,rgba(0,55,70,0.12)_64%,transparent_88%)]"
-                  : "bg-[linear-gradient(90deg,rgba(4,10,24,0.72)_0%,rgba(5,12,28,0.44)_38%,rgba(5,12,28,0.14)_64%,transparent_88%)]"
-              }`}
-            />
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_44%,rgba(2,8,23,0.48)_0%,rgba(2,8,23,0.22)_42%,transparent_70%)]"
-            />
-            <div
-              aria-hidden
-              className={`absolute inset-0 ${
-                slide.id === "siemens-alliance"
-                  ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.22)_0%,transparent_22%,transparent_66%,rgba(0,0,40,0.55)_100%)]"
-                  : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
-              }`}
-            />
-          </div>
-        );
-      })}
+        <div
+          aria-hidden
+          className={`absolute inset-0 transition-colors duration-700 ${
+            slides[activeSlide].id === "siemens-alliance"
+              ? "bg-[linear-gradient(90deg,rgba(0,0,40,0.68)_0%,rgba(0,0,40,0.40)_38%,rgba(0,55,70,0.12)_64%,transparent_88%)]"
+              : "bg-[linear-gradient(90deg,rgba(4,10,24,0.72)_0%,rgba(5,12,28,0.44)_38%,rgba(5,12,28,0.14)_64%,transparent_88%)]"
+          }`}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_44%,rgba(2,8,23,0.48)_0%,rgba(2,8,23,0.22)_42%,transparent_70%)]"
+        />
+        <div
+          aria-hidden
+          className={`absolute inset-0 transition-colors duration-700 ${
+            slides[activeSlide].id === "siemens-alliance"
+              ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.22)_0%,transparent_22%,transparent_66%,rgba(0,0,40,0.55)_100%)]"
+              : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
+          }`}
+        />
+      </div>
 
       <div
         aria-hidden
@@ -517,15 +459,13 @@ export default function HeroCarousel() {
             )} */}
           </div>
 
-          {/* Sleek Divider + Unified Control Dock & Slide Progress Indicators */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-3 sm:mt-5 sm:pt-3.5">
-            {/* Compact Glassmorphic Arrow + Play/Pause Control Dock */}
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#081225]/80 p-1 backdrop-blur-md">
+          {/* <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/12 pt-3 sm:mt-5 sm:pt-3.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#17ace4]/35 bg-[#071c3c]/85 p-1 backdrop-blur-md shadow-[0_6px_20px_rgba(7,28,60,0.45)]">
               <button
                 type="button"
                 onClick={prev}
                 aria-label="Previous slide"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-200 transition hover:bg-white/12 hover:text-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-200 transition hover:bg-[#17ace4]/20 hover:text-white"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -535,7 +475,7 @@ export default function HeroCarousel() {
                 onClick={() => setIsPlaying((p) => !p)}
                 aria-label={isPlaying ? "Pause hero slider and video" : "Play hero slider and video"}
                 title={isPlaying ? "Pause slider & video" : "Play slider & video"}
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white transition hover:bg-[#17ace4] hover:text-[#061428]"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#17ace4]/20 text-[#7dd7f7] transition hover:bg-[#17ace4] hover:text-[#071c3c]"
               >
                 {isPlaying ? <Pause size={14} /> : <Play size={14} className="ml-0.5" />}
               </button>
@@ -544,106 +484,36 @@ export default function HeroCarousel() {
                 type="button"
                 onClick={next}
                 aria-label="Next slide"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-200 transition hover:bg-white/12 hover:text-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-slate-200 transition hover:bg-[#17ace4]/20 hover:text-white"
               >
                 <ChevronRight size={16} />
               </button>
             </div>
-
-            {/* Minimal Slide Progress Dots + Counter */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero slides">
-                {slides.map((slide, idx) => {
-                  const isActive = activeSlide === idx;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Go to slide ${idx + 1}: ${slide.tabLabel}`}
-                      onClick={() => goToSlide(idx)}
-                      className={`relative h-2 cursor-pointer overflow-hidden rounded-full transition-all duration-300 ${
-                        isActive
-                          ? "w-8 bg-white/25"
-                          : "w-2 bg-white/30 hover:bg-white/60"
-                      }`}
-                    >
-                      {isActive && (
-                        <span
-                          key={`${activeSlide}-${isPlaying ? "run" : "pause"}`}
-                          aria-hidden
-                          className={`hero-progress-bar absolute inset-y-0 left-0 rounded-full ${
-                            slides[activeSlide].id === "siemens-alliance"
-                              ? "bg-[#009999]"
-                              : "bg-[#17ace4]"
-                          } ${!isPlaying ? "is-paused" : ""}`}
-                          style={{ animationDuration: `${SLIDE_INTERVAL_MS}ms` }}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-              <span className="text-[11px] font-semibold tabular-nums tracking-wider text-slate-300">
-                {String(activeSlide + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-              </span>
-            </div>
-          </div>
+          </div> */}
         </div>
 
-        {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
+        {/* Bottom Unified Brand Stats Bar (Fits cleanly within first viewport) */}
         <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
-          <div className="">
-            {/* Subtle Dark Navy & Cyan Ambient Glows */}
-      <div
-              aria-hidden
-              className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#17ace4]/12 blur-3xl"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
-            />
-
-            {/* Subtle Digital Globe Watermark */}
-            <DigitalGlobeBackdrop />
-
-            <div className="relative z-10">
-              <div className="mb-3 flex items-center justify-center gap-3">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-cyan-400/45" />
-                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#061530]/75 px-3.5 py-1 shadow-[0_0_20px_rgba(6,182,212,0.12),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
-                  <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
-                    A Decade of Delivering Manufacturing Excellence
-                  </h2>
-                </div>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent via-white/15 to-cyan-400/45" />
+          <div className="overflow-hidden rounded-2xl border border-white/70 bg-white/95 shadow-[0_20px_50px_rgba(7,28,60,0.4)] backdrop-blur-md">
+            {/* Top Brand Accent Header Strip */}
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 bg-[linear-gradient(90deg,#1c4584_0%,#143568_60%,#0f2952_100%)] px-4 py-2 sm:px-6">
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-white sm:text-xs">
+                  A Decade of Delivering Manufacturing Excellence
+                </h2>
               </div>
+            </div>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
-                {statItems.map((item) => (
-                  <MetricCard key={item.title} item={item} />
-                ))}
-              </div>
+            {/* 4-Column Segmented Metrics */}
+            <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+              {statItems.map((item) => (
+                <MetricCard key={item.title} item={item} />
+              ))}
             </div>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/** Subtle wireframe digital globe backdrop with cyan network nodes. */
-function DigitalGlobeBackdrop() {
-  return (
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-    </div>
   );
 }
 
@@ -687,78 +557,32 @@ function MetricCard({ item }: { item: MetricItem }) {
     return () => observer.disconnect();
   }, [hasAnimated, isNumeric, value]);
 
-  const cardClipPath =
-    "polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px)";
-  const iconClipPath =
-    "polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)";
-
   return (
     <div
       ref={ref}
-      className="group relative transition-transform duration-300 hover:-translate-y-1 drop-shadow-[0_10px_24px_rgba(2,8,23,0.45)] hover:drop-shadow-[0_14px_30px_rgba(6,182,212,0.28)]"
+      className="group relative flex items-center gap-3.5 px-4 py-3.5 transition-colors duration-200 hover:bg-[#f2f9fe] sm:px-5 sm:py-4"
     >
-      {/* Outer chamfered geometric border */}
-      <div
-        style={{ clipPath: cardClipPath }}
-        className="h-full bg-gradient-to-br from-cyan-400/50 via-white/20 to-cyan-400/35 p-[1px] transition-all duration-300 group-hover:from-cyan-300/90 group-hover:via-cyan-400/45 group-hover:to-cyan-300/80"
-      >
-        {/* Inner transparent glass card */}
-        <div
-          style={{ clipPath: cardClipPath }}
-          className="relative flex h-full items-center overflow-hidden p-3.5 backdrop-blur-xl transition-colors duration-300 group-hover:bg-[#081b3d]/85 sm:p-4"
-        >
-          {/* Glass sheen overlay */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.09] via-transparent to-cyan-500/[0.06] opacity-80 transition-opacity duration-300 group-hover:opacity-100"
-          />
-          {/* Top cyan highlight bar */}
-          <div
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/85 to-transparent opacity-70 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-opacity duration-300 group-hover:opacity-100"
-          />
-          <div className="relative z-10 flex items-center gap-3.5">
-            {/* Geometric chamfered icon badge */}
-            <div
-              style={{ clipPath: iconClipPath }}
-              className="shrink-0 bg-gradient-to-br from-cyan-300/70 via-cyan-400/35 to-cyan-500/60 p-[1px] shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 group-hover:from-cyan-200 group-hover:to-cyan-400 group-hover:shadow-[0_0_26px_rgba(34,211,238,0.6)]"
-            >
-              <div
-                style={{ clipPath: iconClipPath }}
-                className="flex h-12 w-12 items-center justify-center bg-[#071c3b]/90 text-cyan-300 transition-colors duration-300 group-hover:bg-cyan-400/20 group-hover:text-cyan-200 sm:h-[52px] sm:w-[52px]"
-              >
-                <Icon
-                  size={24}
-                  strokeWidth={2}
-                  className="drop-shadow-[0_0_10px_rgba(34,211,238,0.75)]"
-                />
-              </div>
-            </div>
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8f5fc] text-[#1c4584] ring-1 ring-[#17ace4]/25 transition-all duration-200 group-hover:bg-[#1c4584] group-hover:text-white group-hover:ring-[#1c4584]">
+        <Icon size={21} strokeWidth={2} />
+      </div>
 
-            <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-white sm:text-[11px] drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
-                {title}
-              </p>
-              <p className="mt-0.5 text-xl font-extrabold tracking-tight text-white tabular-nums sm:text-2xl">
-                {isNumeric ? (
-                  <>
-                    {count}
-                    {suffix && (
-                      <span className="text-cyan-300 drop-shadow-[0_0_10px_rgba(34,211,238,0.5)]">
-                        {suffix}
-                      </span>
-                    )}
-                  </>
-                ) : (
-                  value
-                )}
-              </p>
-              <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-300/90 sm:text-xs">
-                {subtitle}
-              </p>
-            </div>
-          </div>
-        </div>
+      <div className="min-w-0">
+        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#0284c7] sm:text-[11px]">
+          {title}
+        </p>
+        <p className="mt-0.5 text-xl font-extrabold tracking-tight text-[#1c4584] tabular-nums sm:text-2xl">
+          {isNumeric ? (
+            <>
+              {count}
+              {suffix && <span className="text-[#17ace4]">{suffix}</span>}
+            </>
+          ) : (
+            value
+          )}
+        </p>
+        <p className="mt-0.5 text-[11px] font-medium leading-snug text-slate-600 sm:text-xs">
+          {subtitle}
+        </p>
       </div>
     </div>
   );

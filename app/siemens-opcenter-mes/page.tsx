@@ -3,9 +3,9 @@ import "./siemens.scss";
 import ScrollReveal from "@/app/components/ScrollReveal";
 import CTASection from "@/app/components/CTASection";
 import SiemensHero from "./SiemensHero";
+import SiemensEnterpriseSections from "./SiemensEnterpriseSections";
 import CaseStudiesSection from "@/app/components/CaseStudiesSection";
 import GallerySection from "@/app/components/events/GallerySection";
-import PracticeSection from "@/app/components/PracticeSection";
 import Link from "next/link";
 // import FaqSection from "@/app/components/seo/FaqSection";
 import InternalLinkCluster, {
@@ -36,45 +36,6 @@ export const metadata = buildMetadata({
   ],
 });
 
-const practiceData = [
-  {
-    title: "Process / Modules",
-    icon: "/assets/icons/process.webp",
-    items: [
-      "WIP Workflow Management",
-      "Asset and Durables",
-      "Dispatching",
-      "Product Costing",
-      "ERP / PLM Integration",
-      "Equipment Integration",
-    ],
-  },
-  {
-    title: "Implementation",
-    icon: "/assets/icons/Implementation.webp",
-    active: true,
-    items: [
-      "Project Management",
-      "Requirements / Design",
-      "Process Reengineering",
-      "Systems Integration Test",
-      "Custom Development",
-      "Automated Testing",
-      "User Training",
-    ],
-  },
-  {
-    title: "Application Support",
-    icon: "/assets/icons/Application-Support.webp",
-    items: [
-      "Support all MES Modules",
-      "Ticket based Tracking",
-      "Troubleshooting",
-      "Enhancements / Reporting",
-    ],
-  },
-];
-
 const services = [
   {
     title: "Siemens Opcenter Execution – Semiconductor",
@@ -95,7 +56,7 @@ const services = [
     video: "/assets/videos/medical-devices.mp4",
   },
   {
-    title: "Siemens Opcenter Execution – Discrete",
+    title: "Siemens Opcenter Execution Core",
     slug: "discrete",
     desc: `Siemens Opcenter Core (formerly known as Camstar Enterprise Platform) is the global MES platform for Production and Quality Management.`,
     video: "/assets/videos/discrete.mp4",
@@ -111,18 +72,6 @@ const services = [
     slug: "siemens-mendix",
     desc: `Low Code and Analytics features of Mendix helps to design KPIs and Dashboards for better visibility of the Data.`,
     video: "/assets/videos/mendix.mp4",
-  },
-  {
-    title: "Siemens Opcenter Execution – LED / Battery Manufacturing",
-    slug: "led-battery-manufacturing",
-    desc: `Athena excels in addressing complex manufacturing challenges in LED and Battery manufacturing with rapid implementation, delivering a robust, integrated, and scalable data-centric enterprise.`,
-    video: "/assets/videos/electronics.mp4",
-  },
-  {
-    title: "Siemens Opcenter Execution – Solar",
-    slug: "solar",
-    desc: `Solar manufacturing's complexities, such as Applied Materials and SPC, demand advanced analytics and continuous experimentation.`,
-    video: "/assets/videos/electronics.mp4",
   },
 ];
 const testimonials = [
@@ -356,10 +305,10 @@ export default function SiemensOpcenter() {
 
           <div className="partner-badge">
             <Image
-              src="/assets/images/partners.png"
-             alt="Siemens Opcenter MES alliance partner"
-              width={600}
-              height={400}
+              src="/assets/images/siemens-alliance-partner.jpg"
+              alt="Siemens Opcenter MES alliance partner"
+              width={640}
+              height={360}
             />
           </div>
         </div>
@@ -453,54 +402,7 @@ export default function SiemensOpcenter() {
           </div>
         </div>
       </section>
-      <section className="soc-factory">
-        <div className="soc-factory__container">
-          <h2 className="soc-factory__title">
-            Siemens Opcenter Factory System Integration
-          </h2>
-
-          <div className="soc-factory__grid">
-            <div className="soc-factory__card">
-              <div className="soc-factory__stars">★★★★★</div>
-              <p>
-                The <strong> Factory MES System</strong> has become the heart of
-                the Industry 4.0 / Smart Factory trend. Unlike ERP / SFC
-                systems, MES Systems effectively Control and Track the flow of
-                Product in the factory with full traceability. MES Systems also
-                intelligently communicate with Factory Equipment, Automation
-                Cells and a variety of Quality and other Factory Applications,
-                resulting in a more Automated Production Process. At Athena,
-                Siemens Opcenter MES is the Centerpiece of our MOM Consulting
-                Practice. With Siemens, a well established leader in MOM /
-                Manufacturing Operations Management, we are likewise proud to be
-                a Siemens Strategic Alliance Partner.
-              </p>
-              <p className="mt-6">
-                <strong>Factory Systems Integration</strong> creates intelligent
-                connections between Factory Systems and Factory Assets. The key
-                is to first align around the Production Life Cycle and then to
-                digitally connect all the Digitally capable Assets within for
-                each Operational step. In the Smart Factory, PLM, ERP, MES and
-                CMMS are integrated along their respective process life Cycles.
-                Likewise, to gain the value of a Smart Factory, the MES System
-                is also integrated with; Factory Equipment, Quality Systems,
-                Automation Controls and other Digitally capable Factory Systems
-                to achieve orders of magnitude in Production benefits. These
-                include; Higher Yield, Increased Production output, reduced
-                human dependencies and Product cost.{" "}
-                <strong>
-                  In Summary, The Smart Factory is essentially a ‘Connected
-                  Factory’.
-                </strong>
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <PracticeSection
-        title="Enterprise Systems Practice MES and Factory Systems"
-        cards={practiceData}
-      />
+      <SiemensEnterpriseSections />
       {/* <section className="siemens-analytics">
         <div className="container">
           <div className="analytics-content">

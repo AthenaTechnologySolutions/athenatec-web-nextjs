@@ -207,7 +207,8 @@ export default function EcoAccelerator() {
       <section className="accelerator-portfolio" id="accelerator-portfolio">
         <div className="container">
 
-          <h2 className="section-title">Athena Accelerator Portfolio</h2>
+          <h2 className="section-title">Athena Purpose Built Manufacturing Accelerators
+</h2>
 
              <div className="portfolio-group">
             <h3 className="group-title">
