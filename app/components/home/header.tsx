@@ -119,6 +119,8 @@ export default function Header() {
             Career
           </NavLink>
 
+          <RegionToggle transparent={isTransparent} />
+
           <Link
             href={internalHref("/contact")}
             className={`ml-2 min-[1180px]:ml-3 inline-flex items-center whitespace-nowrap rounded-lg px-3.5 min-[1180px]:px-5 py-2.5 text-[13px] min-[1180px]:text-sm font-semibold transition-all duration-200 ${
@@ -185,7 +187,11 @@ export default function Header() {
             Career
           </MobileNavLink>
 
-          <div className="mt-4 pb-2">
+          <div className="mt-3 pt-1">
+            <RegionToggle mobile onNavigate={closeMobile} />
+          </div>
+
+          <div className="mt-3 pb-2">
             <Link
               href={internalHref("/contact")}
               onClick={closeMobile}
@@ -199,6 +205,62 @@ export default function Header() {
         </nav>
       </div>
     </header>
+  );
+}
+
+function RegionToggle({
+  transparent = false,
+  mobile = false,
+  onNavigate,
+}: {
+  transparent?: boolean;
+  mobile?: boolean;
+  onNavigate?: () => void;
+}) {
+  const europeUrl = "https://athenatec-cmf-web-nextjs.vercel.app/";
+
+  return (
+    <div
+      role="group"
+      aria-label="Region site switcher"
+      className={[
+        "inline-flex items-center rounded-full p-0.5 text-xs font-semibold transition-colors duration-200",
+        mobile ? "w-full justify-center border border-gray-200 bg-gray-100 p-1" : "ml-1.5 min-[1180px]:ml-2",
+        !mobile &&
+          (transparent
+            ? "border border-white/25 bg-white/10 backdrop-blur-md"
+            : "border border-gray-200 bg-gray-100"),
+      ].join(" ")}
+    >
+      <Link
+        href="/"
+        onClick={onNavigate}
+        aria-current="page"
+        className={[
+          "whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all duration-200",
+          mobile ? "flex-1 text-center text-[13px] py-2" : "",
+          transparent && !mobile
+            ? "bg-[#17ace4] text-white shadow-sm"
+            : "bg-[#1c4584] text-white shadow-sm",
+        ].join(" ")}
+      >
+        USA
+      </Link>
+      <a
+        href={europeUrl}
+        onClick={onNavigate}
+        className={[
+          "whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all duration-200",
+          mobile ? "flex-1 text-center text-[13px] py-2 text-gray-700 hover:text-[#1c4584]" : "",
+          !mobile &&
+            (transparent
+              ? "text-white/85 hover:text-white"
+              : "text-gray-600 hover:text-[#1c4584]"),
+        ].join(" ")}
+      >
+        Europe
+      </a>
+    </div>
   );
 }
 
