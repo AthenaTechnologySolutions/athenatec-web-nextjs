@@ -11,6 +11,7 @@ type HeroSectionProps = {
   description?: string;
   image?: string;
   video?: string;
+  videoMaxSeconds?: number;
   buttonText?: string;
   buttonLink?: string;
   secondaryButtonText?: string;
@@ -24,6 +25,7 @@ export default function HeroSection({
   description,
   image,
   video,
+  videoMaxSeconds,
   buttonText,
   buttonLink,
   secondaryButtonText,
@@ -74,10 +76,20 @@ export default function HeroSection({
             ref={videoRef}
             autoPlay
             muted
-            loop
+            loop={!videoMaxSeconds}
             playsInline
             preload="auto"
             poster={image}
+            onTimeUpdate={() => {
+              const vid = videoRef.current;
+              if (!vid || !videoMaxSeconds) return;
+              if (vid.currentTime >= videoMaxSeconds) {
+                vid.currentTime = 0;
+                if (isPlaying) {
+                  vid.play().catch(() => {});
+                }
+              }
+            }}
             className="absolute inset-0 h-full w-full object-cover object-[76%_center] opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu lg:object-center"
           >
             <source src={video} type="video/mp4" />

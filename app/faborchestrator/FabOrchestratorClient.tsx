@@ -686,6 +686,7 @@ export default function FabOrchestratorClient() {
         title="Manufacturing Intelligence Orchestrated by AI."
         description="FabOrchestrator.AI brings AI-powered intelligence into the heart of manufacturing—combining Athena's deep MES expertise, manufacturing context, proven accelerators, and AI agents to help teams make faster decisions, solve problems faster, and deliver more with less effort."
         image="/assets/images/Faborchestratorai-banner.webp"
+        video="/assets/videos/faborchestrator-hero-slider.mp4"
         align="left"
         buttonText="Explore FabOrchestrator.AI"
         buttonLink="#product-intro"

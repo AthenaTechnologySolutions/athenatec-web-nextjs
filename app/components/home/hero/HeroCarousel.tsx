@@ -22,13 +22,18 @@ type HeroSlide = {
   titlePrefix: string;
   titleAccent: string;
   titleAccentTone?: "cyan" | "gold" | "siemens";
+  subtitleLines?: string[];
   desc: string | string[];
   cta: string;
   link: string;
   secondaryCta: string;
   secondaryLink: string;
-  startTime: number;
-  endTime: number;
+  imageSrc?: string;
+  rightImageSrc?: string;
+  videoSrc?: string;
+  startTime?: number;
+  endTime?: number;
+  durationMs?: number;
 };
 
 const acceleratorHighlights = [
@@ -62,8 +67,7 @@ const acceleratorHighlights = [
   },
 ];
 
-const HERO_VIDEO_SRC = "/assets/videos/all-in-one.mp4";
-const HERO_POSTER_SRC = "/assets/images/DME.webp";
+const HERO_POSTER_SRC = "/assets/images/hero-digital-enterprise.webp";
 
 const slides: HeroSlide[] = [
   {
@@ -78,8 +82,8 @@ const slides: HeroSlide[] = [
     link: "/contact",
     secondaryCta: "Explore MES Solutions",
     secondaryLink: "/solutions/mes",
-    startTime: 0,
-    endTime: 3.4,
+    imageSrc: "/assets/images/hero-digital-enterprise.webp",
+    durationMs: 6500,
   },
   {
     id: "siemens-alliance",
@@ -92,21 +96,7 @@ const slides: HeroSlide[] = [
     link: "/siemens-opcenter-mes",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    startTime: 3.4,
-    endTime: 27.6,
-  },
-  {
-    id: "mes-plm-erp",
-    tabLabel: "MES, PLM & ERP",
-    titlePrefix: "Expertise in",
-    titleAccent: "MES, PLM, ERP & More",
-    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
-    cta: "Explore MES consulting services",
-    link: "/solutions/mes",
-    secondaryCta: "Contact Us",
-    secondaryLink: "/contact",
-    startTime: 27.6,
-    endTime: 66,
+    videoSrc: "/assets/videos/siemens-hero-slider.mp4",
   },
   {
     id: "manufacturing-accelerators",
@@ -118,22 +108,36 @@ const slides: HeroSlide[] = [
     link: "/accelerators",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    startTime: 66,
-    endTime: 75.2,
+    videoSrc: "/assets/videos/accelerators-hero-slider.mp4",
   },
   {
     id: "faborchestrator",
     tabLabel: "FabOrchestrator",
-    titlePrefix: "Athena Unveils",
-    titleAccent: "Faborchestrator",
+    titlePrefix: "",
+    titleAccent: "FabOrchestrator.AI",
     titleAccentTone: "gold",
-    desc: "Intelligent Manufacturing. Built for What's Next. Combine manufacturing expertise, digital systems and AI-driven innovation to advance factory operations.",
+    subtitleLines: [
+      "A Smarter Way to Implement.",
+      "A Faster Way to Upgrade.",
+    ],
+    desc: "Harness the power of AI to streamline MES implementations and upgrades, reduce complexity and accelerate your journey towards smarter manufacturing.",
     cta: "FabOrchestrator AI",
     link: "/faborchestrator",
     secondaryCta: "Contact Us",
     secondaryLink: "/contact",
-    startTime: 75.2,
-    endTime: 120,
+    videoSrc: "/assets/videos/faborchestrator-hero-slider.mp4",
+  },
+  {
+    id: "mes-plm-erp",
+    tabLabel: "MES, PLM & ERP",
+    titlePrefix: "Expertise in",
+    titleAccent: "MES, PLM, ERP & More",
+    desc: "Specialized in MES, PLM, ERP, CMMS, and smart factory analytics.",
+    cta: "Explore MES consulting services",
+    link: "/solutions/mes",
+    secondaryCta: "Contact Us",
+    secondaryLink: "/contact",
+    videoSrc: "/assets/videos/erp-plm.mp4",
   },
 ];
 
@@ -179,22 +183,27 @@ export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const slideVideoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
   const isSwiping = useRef(false);
 
   const total = slides.length;
+  const currentSlide = slides[activeSlide];
 
   const goToSlide = useCallback(
     (newIndex: number) => {
       const normalized = ((newIndex % total) + total) % total;
       setActiveSlide(normalized);
-      const vid = videoRef.current;
-      if (vid) {
-        vid.currentTime = slides[normalized].startTime;
-        if (isPlaying) {
-          vid.play().catch(() => {});
+      const target = slides[normalized];
+
+      if (target.videoSrc) {
+        const slideVid = slideVideoRefs.current[target.id];
+        if (slideVid) {
+          slideVid.currentTime = 0;
+          if (isPlaying) {
+            slideVid.play().catch(() => {});
+          }
         }
       }
     },
@@ -204,32 +213,30 @@ export default function HeroCarousel() {
   const prev = useCallback(() => goToSlide(activeSlide - 1), [activeSlide, goToSlide]);
   const next = useCallback(() => goToSlide(activeSlide + 1), [activeSlide, goToSlide]);
 
-  // Sync play/pause state with the single background video
+  // Sync play/pause and active media with the current slide
   useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (isPlaying) {
-      vid.play().catch(() => {});
-    } else {
-      vid.pause();
-    }
-  }, [isPlaying]);
+    Object.entries(slideVideoRefs.current).forEach(([id, vid]) => {
+      if (!vid) return;
+      if (id === currentSlide.id && currentSlide.videoSrc) {
+        if (isPlaying) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      } else {
+        vid.pause();
+      }
+    });
+  }, [isPlaying, currentSlide]);
 
-  // Advance slide automatically based on the all-in-one video timestamp
-  const handleTimeUpdate = useCallback(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const t = vid.currentTime;
-    const matchedIdx = slides.findIndex(
-      (s, idx) =>
-        idx === slides.length - 1
-          ? t >= s.startTime
-          : t >= s.startTime && t < s.endTime,
-    );
-    if (matchedIdx !== -1 && matchedIdx !== activeSlide) {
-      setActiveSlide(matchedIdx);
-    }
-  }, [activeSlide]);
+  // Auto-advance image slides on a timer when playing
+  useEffect(() => {
+    if (!isPlaying || !currentSlide.imageSrc) return;
+    const timer = window.setTimeout(() => {
+      goToSlide(activeSlide + 1);
+    }, currentSlide.durationMs ?? 6500);
+    return () => window.clearTimeout(timer);
+  }, [isPlaying, activeSlide, currentSlide, goToSlide]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -272,52 +279,88 @@ export default function HeroCarousel() {
       onKeyDown={handleKeyDown}
       style={{ touchAction: "pan-y" }}
     >
-      {/* Single Continuous All-in-One Background Video + Poster */}
+      {/* Per-slide Background Media */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src={HERO_POSTER_SRC}
-          alt="Athenatec Manufacturing Solutions"
-          fill
-          priority
-          loading="eager"
-          fetchPriority="high"
-          sizes="100vw"
-          quality={90}
-          className="object-cover object-center opacity-100"
-        />
+        {slides.map((slide, idx) => {
+          const isSlideActive = activeSlide === idx;
 
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={HERO_POSTER_SRC}
-          onTimeUpdate={handleTimeUpdate}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-100 brightness-[1.14] contrast-[1.07] saturate-[1.10] transform-gpu"
-        >
-          <source src={HERO_VIDEO_SRC} type="video/mp4" />
-        </video>
+          if (slide.imageSrc) {
+            return (
+              <Image
+                key={slide.id}
+                src={slide.imageSrc}
+                alt={slide.titleAccent}
+                fill
+                priority={idx === 0}
+                loading={idx === 0 ? "eager" : "lazy"}
+                fetchPriority={idx === 0 ? "high" : "auto"}
+                sizes="100vw"
+                quality={90}
+                className={`object-cover object-center transition-opacity duration-700 ${
+                  slide.id === "digitizing-manufacturing"
+                    ? "brightness-[1.18] contrast-[1.05] saturate-[1.08]"
+                    : ""
+                } ${
+                  isSlideActive ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              />
+            );
+          }
+
+          if (slide.videoSrc) {
+            return (
+              <video
+                key={slide.id}
+                ref={(el) => {
+                  slideVideoRefs.current[slide.id] = el;
+                }}
+                muted
+                playsInline
+                preload="auto"
+                poster={HERO_POSTER_SRC}
+                onEnded={() => {
+                  if (isPlaying) next();
+                }}
+                className={`absolute inset-0 h-full w-full object-cover transform-gpu transition-opacity duration-700 ${
+                  slide.id === "faborchestrator" ? "object-right" : "object-center"
+                } ${
+                  slide.id === "siemens-alliance"
+                    ? "brightness-[1.28] contrast-[1.10] saturate-[1.14]"
+                    : "brightness-[1.12] contrast-[1.06] saturate-[1.08]"
+                } ${
+                  isSlideActive ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+              >
+                <source src={slide.videoSrc} type="video/mp4" />
+              </video>
+            );
+          }
+
+          return null;
+        })}
 
         <div
           aria-hidden
           className={`absolute inset-0 transition-colors duration-700 ${
             slides[activeSlide].id === "siemens-alliance"
-              ? "bg-[linear-gradient(90deg,rgba(0,0,40,0.68)_0%,rgba(0,0,40,0.40)_38%,rgba(0,55,70,0.12)_64%,transparent_88%)]"
-              : "bg-[linear-gradient(90deg,rgba(4,10,24,0.72)_0%,rgba(5,12,28,0.44)_38%,rgba(5,12,28,0.14)_64%,transparent_88%)]"
+              ? "bg-[linear-gradient(90deg,rgba(0,0,40,0.42)_0%,rgba(0,0,40,0.18)_36%,transparent_62%)]"
+              : slides[activeSlide].id === "digitizing-manufacturing"
+                ? "bg-[linear-gradient(90deg,rgba(2,6,18,0.78)_0%,rgba(2,6,18,0.56)_34%,rgba(2,6,18,0.22)_56%,transparent_76%)]"
+                : "bg-[linear-gradient(90deg,rgba(4,10,24,0.72)_0%,rgba(5,12,28,0.44)_38%,rgba(5,12,28,0.14)_64%,transparent_88%)]"
           }`}
         />
-        <div
+        {/* <div
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_22%_44%,rgba(2,8,23,0.48)_0%,rgba(2,8,23,0.22)_42%,transparent_70%)]"
-        />
+        /> */}
         <div
           aria-hidden
           className={`absolute inset-0 transition-colors duration-700 ${
             slides[activeSlide].id === "siemens-alliance"
-              ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.22)_0%,transparent_22%,transparent_66%,rgba(0,0,40,0.55)_100%)]"
-              : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
+              ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.08)_0%,transparent_20%,transparent_75%,rgba(0,0,40,0.32)_100%)]"
+              : slides[activeSlide].id === "digitizing-manufacturing"
+                ? "bg-[linear-gradient(180deg,rgba(4,10,24,0.10)_0%,transparent_20%,transparent_75%,rgba(4,10,24,0.34)_100%)]"
+                : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
           }`}
         />
       </div>
@@ -327,8 +370,8 @@ export default function HeroCarousel() {
         className="pointer-events-none absolute -right-24 -top-24 z-[1] h-80 w-80 rounded-full bg-[#17ace4]/15 blur-3xl"
       />
 
-      {/* Foreground Content Shell aligned to Header max-w-7xl */}
-      <div className="relative z-10 mx-auto flex h-full min-h-[100svh] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:min-h-0 lg:px-8">
+      {/* Foreground Content Shell */}
+      <div className="relative z-10 mx-auto flex h-full min-h-[100svh] max-w-[1320px] flex-col justify-between px-4 sm:px-6 lg:min-h-0 lg:px-8">
         <div className="flex flex-1 flex-col justify-center pb-2 pt-[84px] sm:pt-[92px] lg:pt-[84px]">
           {/* Slide Text Area (CSS Grid stack avoids fixed tall height overflow) */}
           <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,580px)_1fr]">
@@ -341,13 +384,17 @@ export default function HeroCarousel() {
                   <div
                     key={slide.id}
                     aria-hidden={!isActive}
-                    className={`col-start-1 row-start-1 max-w-xl space-y-3 transition-all duration-500 sm:space-y-4 lg:max-w-[580px] ${
+                    className={`col-start-1 row-start-1 space-y-3 transition-all duration-500 sm:space-y-4 ${
+                      slide.id === "faborchestrator"
+                        ? "max-w-md lg:max-w-[460px]"
+                        : "max-w-xl lg:max-w-[580px]"
+                    } ${
                       isActive
                         ? "relative z-10 translate-y-0 opacity-100"
                         : "pointer-events-none translate-y-3 opacity-0"
                     }`}
                   >
-                    <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(2,8,23,0.95)] sm:text-4xl lg:text-[clamp(2.15rem,3.1vw,3.15rem)]">
+                    <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(2,8,23,0.95)] sm:text-4xl lg:text-[42px]">
                       {slide.titleAccentTone === "siemens" ? (
                         <>
                           <span className="bg-[linear-gradient(90deg,#009999_0%,#00c7c7_55%,#5eead4_100%)] bg-clip-text text-transparent">
@@ -357,7 +404,7 @@ export default function HeroCarousel() {
                         </>
                       ) : (
                         <>
-                          {slide.titlePrefix}{" "}
+                          {slide.titlePrefix ? `${slide.titlePrefix} ` : ""}
                           <span
                             className={
                               slide.titleAccentTone === "gold"
@@ -370,6 +417,14 @@ export default function HeroCarousel() {
                         </>
                       )}
                     </HeadingTag>
+
+                    {slide.subtitleLines && slide.subtitleLines.length > 0 && (
+                      <div className="space-y-0.5 text-base font-semibold leading-snug text-white/95 drop-shadow-[0_2px_12px_rgba(2,8,23,0.9)] sm:text-lg lg:text-xl">
+                        {slide.subtitleLines.map((line, lIdx) => (
+                          <p key={lIdx}>{line}</p>
+                        ))}
+                      </div>
+                    )}
 
                     <div className="max-w-lg space-y-2 text-sm leading-relaxed text-slate-100 drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
                       {(Array.isArray(slide.desc) ? slide.desc : [slide.desc]).map(
@@ -457,9 +512,24 @@ export default function HeroCarousel() {
                 })}
               </div>
             )} */}
+
+            {currentSlide.rightImageSrc && (
+              <div className="hidden lg:flex lg:justify-end">
+                <div className="relative w-full max-w-[600px] overflow-hidden rounded-2xl border border-[#38bdf8]/35 bg-[#04122b]/80 shadow-[0_20px_50px_rgba(2,8,23,0.65),0_0_36px_rgba(56,189,248,0.2)]">
+                  <Image
+                    src={currentSlide.rightImageSrc}
+                    alt={`${currentSlide.titleAccent} architecture`}
+                    width={980}
+                    height={570}
+                    className="h-auto w-full object-contain"
+                    quality={95}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/12 pt-3 sm:mt-5 sm:pt-3.5">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/12 pt-3 sm:mt-5 sm:pt-3.5">
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#17ace4]/35 bg-[#071c3c]/85 p-1 backdrop-blur-md shadow-[0_6px_20px_rgba(7,28,60,0.45)]">
               <button
                 type="button"
@@ -489,7 +559,7 @@ export default function HeroCarousel() {
                 <ChevronRight size={16} />
               </button>
             </div>
-          </div> */}
+          </div>
         </div>
 
         {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}

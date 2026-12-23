@@ -64,13 +64,20 @@ export default function Header() {
       className={[
         "fixed top-0 z-50 w-full transition-all duration-300",
         isTransparent
-          ? "bg-gradient-to-b from-[#040a18]/80 via-[#040a18]/45 to-transparent"
+          ? "px-3 pt-3 sm:px-6 lg:px-8"
           : scrolled
             ? "bg-white shadow-[0_2px_20px_rgba(28,69,132,0.10)] border-b border-gray-100"
             : "bg-white shadow-sm",
       ].join(" ")}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        className={[
+          "mx-auto flex max-w-7xl items-center justify-between transition-all duration-300",
+          isTransparent
+            ? "h-[66px] rounded-2xl border border-white/15 bg-[#051024]/65 px-4 sm:px-6 backdrop-blur-xl shadow-[0_8px_32px_rgba(2,8,23,0.45)]"
+            : "h-[72px] px-4 sm:px-6 lg:px-8",
+        ].join(" ")}
+      >
         <Link href="/" className="flex shrink-0 items-center">
           <div className="relative h-11 w-[210px] sm:h-12 sm:w-[235px] min-[1180px]:h-14 min-[1180px]:w-[280px]">
             <Image
@@ -100,7 +107,9 @@ export default function Header() {
 
         <nav
           className={`hidden min-[900px]:flex items-center gap-0 min-[1180px]:gap-1 text-[13px] min-[1180px]:text-[14.5px] font-medium transition-colors duration-300 ${
-            isTransparent ? "text-white/90" : "text-gray-700"
+            isTransparent
+              ? "text-white drop-shadow-[0_1px_4px_rgba(2,8,23,0.7)]"
+              : "text-gray-700"
           }`}
         >
           <NavLink href="/about" transparent={isTransparent}>
@@ -123,7 +132,7 @@ export default function Header() {
 
           <Link
             href={internalHref("/contact")}
-            className={`ml-2 min-[1180px]:ml-3 inline-flex items-center whitespace-nowrap rounded-lg px-3.5 min-[1180px]:px-5 py-2.5 text-[13px] min-[1180px]:text-sm font-semibold transition-all duration-200 ${
+            className={`ml-2 min-[1180px]:ml-3 inline-flex items-center whitespace-nowrap rounded-xl px-3.5 min-[1180px]:px-5 py-2.5 text-[13px] min-[1180px]:text-sm font-semibold transition-all duration-200 ${
               isTransparent
                 ? "bg-[#17ace4] text-white shadow-[0_4px_16px_rgba(23,172,228,0.35)] hover:bg-white hover:text-[#0b1930]"
                 : "bg-[#1c4584] text-white hover:bg-[#17ace4] hover:shadow-[0_4px_14px_rgba(23,172,228,0.4)]"
@@ -228,7 +237,7 @@ function RegionToggle({
         mobile ? "w-full justify-center border border-gray-200 bg-gray-100 p-1" : "ml-1.5 min-[1180px]:ml-2",
         !mobile &&
           (transparent
-            ? "border border-white/25 bg-white/10 backdrop-blur-md"
+            ? "rounded-xl border border-white/20 bg-white/[0.06] backdrop-blur-md"
             : "border border-gray-200 bg-gray-100"),
       ].join(" ")}
     >
@@ -240,7 +249,7 @@ function RegionToggle({
           "whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all duration-200",
           mobile ? "flex-1 text-center text-[13px] py-2" : "",
           transparent && !mobile
-            ? "bg-[#17ace4] text-white shadow-sm"
+            ? "rounded-lg bg-[#17ace4] text-white shadow-sm"
             : "bg-[#1c4584] text-white shadow-sm",
         ].join(" ")}
       >
