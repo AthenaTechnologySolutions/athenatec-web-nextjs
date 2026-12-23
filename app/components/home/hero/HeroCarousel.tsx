@@ -182,6 +182,7 @@ const statItems: MetricItem[] = [
 export default function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [metricsVisible, setMetricsVisible] = useState(false);
 
   const slideVideoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
   const touchStartX = useRef<number | null>(null);
@@ -228,6 +229,17 @@ export default function HeroCarousel() {
       }
     });
   }, [isPlaying, currentSlide]);
+
+  // Pop up bottom metrics one by one on the first slide, and slide them down on other slides
+  useEffect(() => {
+    if (activeSlide === 0) {
+      const timer = window.setTimeout(() => {
+        setMetricsVisible(true);
+      }, 80);
+      return () => window.clearTimeout(timer);
+    }
+    setMetricsVisible(false);
+  }, [activeSlide]);
 
   // Auto-advance image slides on a timer when playing
   useEffect(() => {
@@ -360,7 +372,9 @@ export default function HeroCarousel() {
               ? "bg-[linear-gradient(180deg,rgba(0,0,40,0.08)_0%,transparent_20%,transparent_75%,rgba(0,0,40,0.32)_100%)]"
               : slides[activeSlide].id === "digitizing-manufacturing"
                 ? "bg-[linear-gradient(180deg,rgba(4,10,24,0.10)_0%,transparent_20%,transparent_75%,rgba(4,10,24,0.34)_100%)]"
-                : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
+                : slides[activeSlide].id === "manufacturing-accelerators"
+                  ? "bg-[linear-gradient(180deg,rgba(4,10,24,0.22)_0%,transparent_22%,transparent_54%,rgba(5,12,28,0.65)_68%,rgba(5,12,28,0.94)_82%,rgba(5,12,28,0.99)_100%)]"
+                  : "bg-[linear-gradient(180deg,rgba(4,10,24,0.24)_0%,transparent_22%,transparent_66%,rgba(4,10,24,0.58)_100%)]"
           }`}
         />
       </div>
@@ -394,39 +408,20 @@ export default function HeroCarousel() {
                         : "pointer-events-none translate-y-3 opacity-0"
                     }`}
                   >
-                    <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(2,8,23,0.95)] sm:text-4xl lg:text-[42px]">
-                      {slide.titleAccentTone === "siemens" ? (
-                        <>
-                          <span className="bg-[linear-gradient(90deg,#009999_0%,#00c7c7_55%,#5eead4_100%)] bg-clip-text text-transparent">
-                            {slide.titlePrefix}
-                          </span>{" "}
-                          <span className="text-white">{slide.titleAccent}</span>
-                        </>
-                      ) : (
-                        <>
-                          {slide.titlePrefix ? `${slide.titlePrefix} ` : ""}
-                          <span
-                            className={
-                              slide.titleAccentTone === "gold"
-                                ? "bg-[linear-gradient(90deg,#f5c718_0%,#fde047_60%,#fef08a_100%)] bg-clip-text text-transparent"
-                                : "bg-[linear-gradient(90deg,#38bdf8_0%,#17ace4_55%,#7dd7f7_100%)] bg-clip-text text-transparent"
-                            }
-                          >
-                            {slide.titleAccent}
-                          </span>
-                        </>
-                      )}
+                    <HeadingTag className="text-2xl font-bold leading-[1.06] tracking-tight text-[#F5C718] drop-shadow-[0_4px_20px_rgba(2,8,23,0.95)] sm:text-4xl lg:text-[42px]">
+                      {slide.titlePrefix ? `${slide.titlePrefix} ` : ""}
+                      {slide.titleAccent}
                     </HeadingTag>
 
                     {slide.subtitleLines && slide.subtitleLines.length > 0 && (
-                      <div className="space-y-0.5 text-base font-semibold leading-snug text-white/95 drop-shadow-[0_2px_12px_rgba(2,8,23,0.9)] sm:text-lg lg:text-xl">
+                      <div className="space-y-0.5 text-base font-semibold leading-snug text-[#7dd7f7] drop-shadow-[0_2px_12px_rgba(2,8,23,0.9)] sm:text-lg lg:text-xl">
                         {slide.subtitleLines.map((line, lIdx) => (
                           <p key={lIdx}>{line}</p>
                         ))}
                       </div>
                     )}
 
-                    <div className="max-w-lg space-y-2 text-sm leading-relaxed text-slate-100 drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
+                    <div className="max-w-lg space-y-2 text-sm leading-relaxed text-[#bae6fd] drop-shadow-[0_2px_14px_rgba(2,8,23,0.95)] [text-shadow:0_2px_12px_rgba(2,8,23,0.9)] sm:text-[15px] lg:max-w-[540px] lg:text-base">
                       {(Array.isArray(slide.desc) ? slide.desc : [slide.desc]).map(
                         (paragraph, pIdx) => (
                           <p key={pIdx}>{paragraph}</p>
@@ -438,11 +433,7 @@ export default function HeroCarousel() {
                       <Link
                         href={slide.link}
                         tabIndex={isActive ? 0 : -1}
-                        className={`group inline-flex items-center gap-2 rounded-lg border-2 px-4 py-2.5 text-sm font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white sm:px-5 sm:py-3 ${
-                          slide.id === "siemens-alliance"
-                            ? "border-[#009999] bg-[#009999] text-white hover:shadow-[0_0_24px_rgba(0,199,199,0.5)]"
-                            : "border-[#38bdf8] bg-[#38bdf8] text-[#061428] hover:shadow-[0_0_24px_rgba(56,189,248,0.55)]"
-                        }`}
+                        className="group inline-flex items-center gap-2 rounded-lg border-2 border-[#38bdf8] bg-[#38bdf8] px-4 py-2.5 text-sm font-semibold text-[#061428] shadow-[0_10px_28px_rgba(0,0,0,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:border-white hover:shadow-[0_0_24px_rgba(56,189,248,0.55)] sm:px-5 sm:py-3"
                       >
                         <span>{slide.cta}</span>
                         <ChevronsRight
@@ -454,11 +445,7 @@ export default function HeroCarousel() {
                       <Link
                         href={slide.secondaryLink}
                         tabIndex={isActive ? 0 : -1}
-                        className={`inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:bg-white/15 sm:px-5 sm:py-3 ${
-                          slide.id === "siemens-alliance"
-                            ? "hover:border-[#009999]"
-                            : "hover:border-[#17ace4]"
-                        }`}
+                        className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:border-[#17ace4] hover:bg-white/15 sm:px-5 sm:py-3"
                       >
                         <span>{slide.secondaryCta}</span>
                         <ArrowRight size={15} />
@@ -562,25 +549,43 @@ export default function HeroCarousel() {
           </div>
         </div>
 
-        {/* Bottom Metric Cards + Section Heading (Fits cleanly within first viewport) */}
-        <div className="w-full pb-4 pt-1 sm:pb-5 lg:pb-6">
+        {/* Bottom Metric Cards + Section Heading (Visible on first slide only, staggered pop-up/down) */}
+        <div
+          aria-hidden={!metricsVisible}
+          className={`w-full overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            metricsVisible
+              ? "max-h-[640px] pb-4 pt-1 sm:pb-5 lg:pb-6"
+              : "pointer-events-none max-h-0 py-0"
+          }`}
+        >
           <div className="">
             {/* Subtle Dark Navy & Cyan Ambient Glows */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"
+              className={`pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl transition-opacity duration-700 ${
+                metricsVisible ? "opacity-100" : "opacity-0"
+              }`}
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#17ace4]/12 blur-3xl"
+              className={`pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#17ace4]/12 blur-3xl transition-opacity duration-700 ${
+                metricsVisible ? "opacity-100" : "opacity-0"
+              }`}
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+              className={`pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent transition-opacity duration-700 ${
+                metricsVisible ? "opacity-100" : "opacity-0"
+              }`}
             />
 
             <div className="relative z-10">
-              <div className="mb-3 flex items-center justify-center gap-3">
+              <div
+                style={{ transitionDelay: metricsVisible ? "0ms" : "180ms" }}
+                className={`mb-3 flex items-center justify-center gap-3 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  metricsVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+                }`}
+              >
                 <div className="h-px flex-1 bg-gradient-to-r from-transparent via-white/15 to-cyan-400/45" />
                 <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#061530]/75 px-3.5 py-1 shadow-[0_0_20px_rgba(6,182,212,0.12),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md">
                   <h2 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-white/95 sm:text-xs">
@@ -591,8 +596,22 @@ export default function HeroCarousel() {
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3.5">
-                {statItems.map((item) => (
-                  <MetricCard key={item.title} item={item} />
+                {statItems.map((item, idx) => (
+                  <div
+                    key={item.title}
+                    style={{
+                      transitionDelay: metricsVisible
+                        ? `${120 + idx * 110}ms`
+                        : `${(statItems.length - 1 - idx) * 60}ms`,
+                    }}
+                    className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      metricsVisible
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-12 opacity-0"
+                    }`}
+                  >
+                    <MetricCard item={item} />
+                  </div>
                 ))}
               </div>
             </div>
